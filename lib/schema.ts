@@ -59,7 +59,44 @@ export function blogPostingJsonLd({
     url: `${BASE}/blog/${slug}`,
     author: { '@id': ORG_ID },
     publisher: { '@id': ORG_ID },
-    image: `${BASE}/og-image.png`,
+    image: `${BASE}/og-image.jpg`,
+  };
+}
+
+export function offerCatalogJsonLd(
+  offers: { id: string; name: string; tagline: string; price: number; quoteOnly?: boolean; vatExcluded?: boolean }[]
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'OfferCatalog',
+    name: 'Offres Powamekka',
+    url: `${BASE}/offres`,
+    itemListElement: offers.map((offer) => ({
+      // `position` n'existe pas sur Offer (il appartient à ListItem) : retiré
+      // par rapport à la PR #10 pour un balisage valide.
+      '@type': 'Offer',
+      url: `${BASE}/offres#${offer.id}`,
+      seller: { '@id': ORG_ID },
+      // Offre sur devis : aucun prix public, donc aucun prix dans le balisage.
+      // Grille 2026 : le prix du balisage est HT, ce que `valueAddedTaxIncluded: false` précise.
+      ...(offer.quoteOnly
+        ? {}
+        : offer.vatExcluded
+          ? {
+              priceSpecification: {
+                '@type': 'PriceSpecification',
+                price: (offer.price / 100).toFixed(2),
+                priceCurrency: 'EUR',
+                valueAddedTaxIncluded: false,
+              },
+            }
+          : { priceCurrency: 'EUR', price: (offer.price / 100).toFixed(2) }),
+      itemOffered: {
+        '@type': 'Service',
+        name: offer.name,
+        description: offer.tagline,
+      },
+    })),
   };
 }
 

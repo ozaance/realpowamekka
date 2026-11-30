@@ -511,7 +511,7 @@ html.preload .d3{animation-delay:.28s}html.preload .d4{animation-delay:.4s}html.
 .blog-kicker { font-family: var(--font-mono, monospace); font-size: 11px; letter-spacing: 0.18em; color: var(--gold); text-transform: uppercase; margin-bottom: 16px; }
 .blog-title { font-family: var(--font-display); font-size: clamp(36px, 5vw, 64px); font-weight: 400; color: var(--ink); margin-bottom: 16px; }
 .blog-subtitle { font-size: 17px; color: var(--ink-soft); }
-.blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+.blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 24px; }
 .blog-card { display: block; background: var(--paper-light, #f8f8f5); border: 1px solid var(--line, rgba(0,0,0,0.08)); border-radius: 4px; padding: 32px; text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
 .blog-card:hover { border-color: var(--gold); transform: translateY(-2px); }
 .blog-card-cat { font-family: var(--font-mono, monospace); font-size: 10px; letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase; }
@@ -621,6 +621,10 @@ html.preload .d3{animation-delay:.28s}html.preload .d4{animation-delay:.4s}html.
 .co-label{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--ink-dim);margin-bottom:8px}
 .co-title{font-family:var(--font-display);font-weight:400;font-size:clamp(20px,2vw,24px);line-height:1.25;color:var(--ink)}
+.co-vat{font-size:12.5px;line-height:1.5;color:var(--ink-dim);margin-top:4px;white-space:nowrap}
+.co-vat strong{color:var(--ink);font-weight:500}
+.price-sub{display:block;font-size:13px;line-height:1.5;color:var(--ink-dim);margin-top:6px;font-family:var(--font-body,inherit)}
+.price-sub span{white-space:nowrap}
 .co-price{font-family:var(--font-display);font-size:clamp(22px,2.2vw,28px);color:var(--ink);white-space:nowrap}
 .co-body{display:flex;flex-direction:column;gap:10px}
 .co-body .co-label{margin-bottom:2px}
@@ -639,6 +643,14 @@ html.preload .d3{animation-delay:.28s}html.preload .d4{animation-delay:.4s}html.
   color:var(--ink-dim);text-decoration:underline;text-underline-offset:3px}
 .co-link:hover{color:var(--ink)}
 .co-error{font-size:13px;color:#c0392b}
+.co-fielderr{margin-top:-4px}
+.co-field[aria-invalid=true]{border-color:#c0392b}
+.co-row{display:grid;grid-template-columns:110px 1fr;gap:10px}
+.co-note{font-size:12px;color:var(--ink-dim);line-height:1.5}
+.co-note strong{color:var(--ink);font-weight:500}
+.co-check{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--ink-dim);cursor:pointer}
+.co-check input{margin-top:3px;flex-shrink:0}
+.co-check a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .co-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:11.5px;
   color:var(--ink-dim);padding-top:16px;border-top:1px solid var(--line)}
 @media (max-width:600px){
@@ -648,3 +660,16 @@ html.preload .d3{animation-delay:.28s}html.preload .d4{animation-delay:.4s}html.
 @keyframes co-fade{from{opacity:0}}
 @keyframes co-rise{from{opacity:0;transform:translateY(24px)}}
 @media (prefers-reduced-motion:reduce){.co-overlay,.co-panel{animation:none}}
+
+/* ---------- RESPONSIVE : grilles de mise en page ----------
+   Remplacent les gridTemplateColumns en style inline, qui ne pouvaient pas
+   s'adapter : identiques à partir de 760 px, une seule colonne en dessous. */
+.split{grid-template-columns:1fr 1fr}
+.split.split-16{grid-template-columns:1fr 1.6fr}
+.split.split-19{grid-template-columns:1fr 1.9fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.sticky-desk{position:sticky;top:100px}
+@media (max-width:759px){
+  .split,.split.split-16,.split.split-19,.grid-3{grid-template-columns:minmax(0,1fr)}
+  .sticky-desk{position:static}
+}

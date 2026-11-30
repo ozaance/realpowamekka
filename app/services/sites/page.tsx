@@ -3,7 +3,7 @@ import { breadcrumbJsonLd, jsonLdScript, serviceJsonLd } from '@/lib/schema';
 import type { Metadata } from 'next';
 
 const TITLE = 'Sites Premium : Powamekka';
-const DESCRIPTION = 'Création de sites web premium pour PME et artisans. Design sur-mesure, développement Next.js, intégration avec vos outils internes. Basé à Rouen.';
+const DESCRIPTION = 'Création de sites web premium pour PME et artisans. Design sur-mesure, développement Next.js, intégration avec vos outils internes.';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/services/sites' },
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     url: '/services/sites',
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Powamekka — Sites Premium' }],
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Powamekka : Sites Premium' }],
   },
 };
 

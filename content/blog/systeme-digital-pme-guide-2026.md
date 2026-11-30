@@ -52,7 +52,7 @@ Identifiez les tâches que vous ou votre équipe faites de façon identique, cha
 
 Ces tâches ne devraient pas occuper du temps humain. Des outils comme Make, Zapier, ou des automatisations natives dans votre CRM peuvent les prendre en charge intégralement.
 
-Une PME type récupère entre 4 et 8 heures par semaine rien qu'en automatisant les processus déjà en place.
+Automatiser les processus déjà en place libère du temps. L'ampleur du gain dépend de votre organisation.
 
 ### 4. Un tableau de bord pour piloter
 
@@ -84,4 +84,4 @@ La réponse est presque toujours dans trois endroits : la gestion des contacts e
 
 Chez Powamekka, on commence chaque mission par un [audit de 30 minutes](/services/audit). On cartographie vos outils actuels, on identifie les ruptures dans vos processus, et on vous propose un plan d'action concret avec un ordre de priorité clair.
 
-Pas de jargon. Pas de solution toute faite. Un diagnostic honnête, suivi d'une mise en œuvre sur mesure.
+Pas de jargon. Pas de solution toute faite. Un diagnostic honnête, suivi d'une mise en œuvre sur mesure. Pour savoir ce qui fait varier le prix d'un tel projet, [cet article détaille les facteurs réels de coût](/blog/combien-coute-automatisation-pme).

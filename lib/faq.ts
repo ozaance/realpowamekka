@@ -5,6 +5,8 @@
  * donc du texte brut, sans balises.
  */
 
+import { onlineOrdersOpen } from './offers';
+
 export type FaqItem = { question: string; answer: string };
 export type FaqSection = { title: string; items: FaqItem[] };
 
@@ -15,7 +17,7 @@ export const faqSections: FaqSection[] = [
       {
         question: "L'intelligence artificielle est-elle vraiment utile pour une PME ?",
         answer:
-          "Oui, à condition de l'appliquer à des tâches précises plutôt qu'à l'entreprise entière. Rédaction de devis, relances clients, tri des messages, rapports d'intervention : ce sont des tâches répétitives et sans valeur stratégique que l'IA traite aujourd'hui de façon fiable. Un dirigeant de PME passe entre 30 et 40 % de son temps sur ce type de travail administratif. C'est ce temps que l'automatisation rend disponible.",
+          "Oui, à condition de l'appliquer à des tâches précises plutôt qu'à l'entreprise entière. Rédaction de devis, relances clients, tri des messages, rapports d'intervention : ce sont des tâches répétitives, sans valeur stratégique, que l'IA peut aider à traiter, avec une relecture humaine. Dans beaucoup de PME, une part importante du temps passe sur ce type de travail administratif. C'est ce temps que l'automatisation peut aider à libérer.",
       },
       {
         question: "Faut-il des compétences techniques pour utiliser l'IA dans son entreprise ?",
@@ -65,12 +67,12 @@ export const faqSections: FaqSection[] = [
       {
         question: 'Combien de temps avant de voir des résultats ?',
         answer:
-          "Les premières automatisations produisent un effet en quelques semaines. Un artisan électricien avec qui nous avons travaillé passait 10 heures par semaine sur l'administratif ; après trois semaines de mise en place, il était descendu à 4 heures. Les projets plus larges, comme une application métier, se comptent en mois.",
+          "Cela dépend de votre situation et du périmètre. Une première automatisation simple peut produire un effet en quelques semaines, à partir du moment où nous avons reçu les accès et les informations nécessaires. Les projets plus larges, comme une application métier, se comptent en mois. Le délai est confirmé après le cadrage.",
       },
       {
-        question: 'Intervenez-vous en dehors de Rouen et de la Normandie ?',
+        question: 'Intervenez-vous partout en France ?',
         answer:
-          "Oui. Nous sommes basés à Rouen et nous intervenons partout en France. L'essentiel du travail se fait à distance, les rendez-vous sur site restent possibles selon le projet.",
+          "Oui. Powamekka exerce son activité à Rouen et accompagne des entreprises partout en France. L'accompagnement se fait uniquement à distance : visioconférence, téléphone, e-mail et partage de documents en ligne.",
       },
       {
         question: 'Comment savoir si mon entreprise est prête ?',
@@ -85,28 +87,56 @@ export const faqSections: FaqSection[] = [
       {
         question: 'Combien coûte un site internet pour une PME ?',
         answer:
-          "Une landing page, page unique pensée pour convertir, coûte 149 €. Un site vitrine de 3 à 5 pages coûte 499 €. Ces tarifs sont affichés et se règlent en ligne. Les projets sur mesure, comme une application métier, sont chiffrés après un premier échange.",
+          "Les tarifs de la landing page (une page unique pensée pour convertir) et du site vitrine de 3 à 5 pages sont affichés sur la page Offres. Les prestations à cadrer et les projets sur mesure, comme une application métier, sont chiffrés sur devis après un premier échange.",
       },
       {
         question: 'En combien de temps un site est-il livré ?',
         answer:
-          "Une landing page est livrée sous 24 heures, un site vitrine en 5 jours, à compter de la réception de vos informations : contenus, logo, références. Le délai dépend donc en partie de la rapidité avec laquelle vous nous transmettez ces éléments.",
+          "Le délai de livraison est confirmé après un premier cadrage de votre projet. Il dépend aussi de la rapidité avec laquelle vous nous transmettez vos informations : contenus, logo, références.",
       },
       {
         question: 'Peut-on commander et payer en ligne ?',
         answer:
-          "Oui. Les offres web se commandent directement depuis la page Offres, avec un paiement sécurisé par Stripe. Nous vous contactons ensuite sous 24 heures pour réunir les éléments nécessaires au démarrage.",
+          "Oui, pour la landing page, le site vitrine et nos prestations simples : elles se commandent directement depuis la page Offres, avec un paiement sécurisé par Mollie. Nous vous contactons ensuite pour réunir les éléments nécessaires au démarrage. Les autres projets se lancent après acceptation d'un devis.",
       },
     ],
   },
 ];
+
+/**
+ * Sections affichées. Commande en ligne fermée (par défaut) : les réponses sur le prix et le paiement en ligne
+ * décrivent le parcours réel (demande de devis), à la place de celles qui supposent la commande en ligne.
+ */
+export function getFaqSections(): FaqSection[] {
+  if (onlineOrdersOpen()) return faqSections;
+  return faqSections.map((section) => ({
+    ...section,
+    items: section.items.map((item) => {
+      if (item.question === 'Combien coûte un site internet pour une PME ?') {
+        return {
+          ...item,
+          answer:
+            "Le prix dépend du format : landing page, site vitrine ou projet sur mesure comme une application métier. Chaque projet est chiffré sur devis après un premier échange, qui permet de confirmer le périmètre et le calendrier.",
+        };
+      }
+      if (item.question === 'Peut-on commander et payer en ligne ?') {
+        return {
+          ...item,
+          answer:
+            "Pour le moment, chaque projet démarre par une demande de devis. Les modalités de paiement, y compris les échéances, sont précisées dans le devis.",
+        };
+      }
+      return item;
+    }),
+  }));
+}
 
 /** Toutes les questions à plat, pour le balisage FAQPage. */
 export function faqJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faqSections.flatMap((section) =>
+    mainEntity: getFaqSections().flatMap((section) =>
       section.items.map((item) => ({
         '@type': 'Question',
         name: item.question,

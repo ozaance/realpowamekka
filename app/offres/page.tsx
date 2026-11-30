@@ -2,20 +2,24 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import OffersGrid from '@/components/OffersGrid';
 import ServicesCatalog from '@/components/ServicesCatalog';
-import { getOfferViews, getServiceViews, serviceCategories } from '@/lib/offers';
+import { offers as rawOffers, gridPriceHT, isQuoteOnly, onlineOrdersOpen, pricing2026Enabled, getOfferViews, getServiceViews, serviceCategories } from '@/lib/offers';
+import { jsonLdScript, offerCatalogJsonLd } from '@/lib/schema';
+import { billingFieldsEnabled, cgvAcceptanceEnabled } from '@/lib/billing';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Offres & tarifs — Powamekka | Sites web et applications sur mesure',
+  title: 'Offres & tarifs : sites web sur mesure | Powamekka',
   description:
-    'Landing page, site vitrine, prototype MVP et applications SaaS sur mesure. Tarifs clairs, commande en ligne et paiement sécurisé par Stripe ou Mollie.',
+    'Landing page, site vitrine, prototype MVP, applications SaaS, audits IA et prestations à la carte. Un devis personnalisé après un premier échange.',
   alternates: { canonical: '/offres' },
   openGraph: {
-    title: 'Offres & tarifs — Powamekka',
+    title: 'Offres & tarifs | Powamekka',
     description:
-      'Landing page, site vitrine, prototype MVP et applications SaaS sur mesure. Tarifs clairs et paiement sécurisé.',
+      'Landing page, site vitrine, prototype MVP, applications SaaS, audits IA et prestations à la carte. Un devis personnalisé.',
     url: 'https://www.powamekka.com/offres',
     type: 'website',
+    // Un openGraph de page remplace celui du layout : sans cette ligne, /offres était partagée sans image.
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Powamekka : offres' }],
   },
 };
 
@@ -27,9 +31,25 @@ export default async function OffresPage({
   const { annule } = await searchParams;
   const offers = getOfferViews();
   const services = getServiceViews();
+  // Collecte des informations de facturation et case CGV : désactivées par défaut (voir lib/billing.ts).
+  const checkout = { fields: billingFieldsEnabled(), cgv: cgvAcceptanceEnabled() };
+
+  const offerCatalogSchema = offerCatalogJsonLd(
+    rawOffers.map((o) => ({
+      ...o,
+      // Grille 2026 active : prix HT de la grille ; sinon le prix du catalogue, comme avant.
+      price: pricing2026Enabled() ? (gridPriceHT(o.id) ?? o.price) : o.price,
+      vatExcluded: pricing2026Enabled(),
+      quoteOnly: isQuoteOnly(o.id) || !onlineOrdersOpen(),
+    }))
+  );
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(offerCatalogSchema) }}
+      />
       <Navbar />
       <main>
         {/* HERO */}
@@ -55,19 +75,25 @@ export default async function OffresPage({
               Offres & tarifs
             </p>
             <h1 className="display rv d2" style={{ maxWidth: '18ch', marginBottom: 28 }}>
-              Des formats clairs, des prix annoncés.
+              {onlineOrdersOpen() ? 'Des formats clairs, un devis pour le sur-mesure.' : 'Des formats clairs, un devis pour chaque projet.'}
             </h1>
             <p className="lede rv d3" style={{ maxWidth: '48ch' }}>
-              Choisissez le format adapté à votre situation et lancez le projet immédiatement.
-              Paiement sécurisé par Stripe ou Mollie, démarrage dès réception de vos informations.
+              {onlineOrdersOpen()
+                ? "Commandez en ligne la landing page, le site vitrine et nos prestations simples. Pour un projet sur mesure ou une prestation à cadrer, demandez un devis. Paiement sécurisé par Mollie, démarrage dès réception de vos informations."
+                : "Choisissez le format qui correspond à votre besoin, puis demandez un devis : un premier échange gratuit permet de cadrer le projet, le périmètre et le calendrier. Les modalités de paiement sont précisées dans le devis."}
             </p>
+            {pricing2026Enabled() && (
+              <p className="rv d3" style={{ maxWidth: '48ch', marginTop: 14, fontSize: 13, color: 'var(--ink-dim)' }}>
+                Prix en euros hors taxes (HT). La TVA de 20 % s&apos;ajoute : le montant TTC est indiqué sous chaque prix.
+              </p>
+            )}
           </div>
         </section>
 
         {/* OFFRES */}
         <section style={{ padding: 'clamp(50px,8vh,100px) 0', borderBottom: '1px solid var(--line)' }}>
           <div className="wrap">
-            <OffersGrid offers={offers} canceled={annule === '1'} />
+            <OffersGrid offers={offers} canceled={annule === '1'} checkout={checkout} />
           </div>
         </section>
 
@@ -100,23 +126,25 @@ export default async function OffresPage({
                 marginBottom: 14,
               }}
             >
-              Un besoin précis ? Commandez uniquement ce qu&apos;il vous faut.
+              {onlineOrdersOpen()
+                ? "Un besoin précis ? Commandez uniquement ce qu'il vous faut."
+                : "Un besoin précis ? Demandez uniquement ce qu'il vous faut."}
             </h2>
             <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--ink-dim)', maxWidth: '56ch', marginBottom: 40 }}>
-              Des prestations ponctuelles à prix fixe, pour améliorer un site existant, gagner en
-              visibilité ou démarrer avec l&apos;IA.
+              {onlineOrdersOpen()
+                ? "Des prestations ponctuelles, à commander directement ou à faire chiffrer sur devis, pour améliorer un site existant, gagner en visibilité ou démarrer avec l'IA."
+                : "Des prestations ponctuelles, chiffrées sur devis, pour améliorer un site existant, gagner en visibilité ou démarrer avec l'IA."}
             </p>
-            <ServicesCatalog services={services} categories={serviceCategories} />
+            <ServicesCatalog services={services} categories={serviceCategories} checkout={checkout} />
           </div>
         </section>
 
         {/* HORS CATALOGUE */}
         <section style={{ padding: 'clamp(60px,10vh,120px) 0' }}>
           <div
-            className="wrap"
+            className="wrap split split-16"
             style={{
               display: 'grid',
-              gridTemplateColumns: '1fr 1.6fr',
               gap: 'clamp(30px,6vw,80px)',
               alignItems: 'start',
             }}
@@ -146,7 +174,7 @@ export default async function OffresPage({
                 premier échange. Un appel suffit pour cadrer le périmètre.
               </p>
               <a
-                href="https://wa.me/33605715122?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20projet%20sur%20mesure."
+                href="https://wa.me/33635097980?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20projet%20sur%20mesure."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn"

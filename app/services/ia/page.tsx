@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     url: '/services/ia',
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Powamekka — IA & Automatisation' }],
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Powamekka : IA & Automatisation' }],
   },
 };
 
@@ -53,6 +53,7 @@ export default function IAPage() {
         { label: 'Systèmes Digitaux', href: '/services/systemes' },
         { label: 'Formation & Adoption', href: '/services/formation' },
         { label: 'Sites Premium', href: '/services/sites' },
+        { label: 'IA à Rouen', href: '/agence-ia-rouen' },
       ]}
       />
     </>
