@@ -1,0 +1,57 @@
+{
+  "site": "sc-domain:powamekka.com",
+  "generatedAt": "2026-11-30T02:25:59.370Z",
+  "period": {
+    "startDate": "2026-10-30",
+    "endDate": "2026-11-27"
+  },
+  "queries": [
+    {
+      "query": "powamekka",
+      "page": "https://www.powamekka.com/",
+      "clicks": 1,
+      "impressions": 3,
+      "ctr": 0.3333333333333333,
+      "position": 1
+    },
+    {
+      "query": "powamekka",
+      "page": "https://www.powamekka.com/blog",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5
+    },
+    {
+      "query": "powamekka",
+      "page": "https://www.powamekka.com/faq",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    }
+  ],
+  "pages": [
+    {
+      "page": "https://www.powamekka.com/",
+      "clicks": 1,
+      "impressions": 11,
+      "ctr": 0.09090909090909091,
+      "position": 1.7272727272727273
+    },
+    {
+      "page": "https://www.powamekka.com/blog",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5
+    },
+    {
+      "page": "https://www.powamekka.com/faq",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 3
+    }
+  ]
+}
