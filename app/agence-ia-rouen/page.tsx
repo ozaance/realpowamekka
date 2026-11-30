@@ -84,6 +84,25 @@ const etapes = [
   },
 ];
 
+const chantier = [
+  {
+    title: 'Ce que nous regardons d\'abord',
+    desc: "Où sont vos devis aujourd'hui (logiciel, tableur, dossier partagé), qui les envoie, et comment vous savez qu'un devis est accepté, refusé ou resté sans réponse. Sans cette information fiable, aucune relance automatique ne fonctionne.",
+  },
+  {
+    title: 'Ce qui est automatisé',
+    desc: "Le repérage des devis restés sans réponse après le délai que vous fixez, la préparation d'un message de relance adapté au client et au montant, puis l'envoi ou la mise en attente de validation selon votre choix.",
+  },
+  {
+    title: 'Ce qui reste entre vos mains',
+    desc: "Le ton des messages, la décision de relancer ou non un client sensible, la négociation et tout ce qui touche au prix. L'outil prépare, vous gardez la main sur la relation commerciale.",
+  },
+  {
+    title: 'Comment juger le résultat',
+    desc: "Avant de lancer, nous notons avec vous la façon dont les devis sont suivis aujourd'hui. Quelques semaines après, vous comparez sur vos propres chiffres : devis relancés, réponses obtenues, temps passé. C'est cette comparaison qui décide de la suite.",
+  },
+];
+
 const faq = [
   {
     question: 'Faut-il être installé à Rouen pour travailler avec Powamekka ?',
@@ -104,6 +123,16 @@ const faq = [
     question: "Faut-il des compétences techniques pour intégrer l'IA dans son entreprise ?",
     answer:
       "Non. Les outils sont conçus pour être utilisés par vos équipes, pas par des développeurs. La formation fait partie de la mission et porte sur les outils réellement déployés chez vous.",
+  },
+  {
+    question: 'Faut-il changer de logiciel pour automatiser ?',
+    answer:
+      "Pas nécessairement. Nous partons des outils que vous utilisez déjà (messagerie, tableur, logiciel de devis ou de gestion) et nous les relions entre eux. Un changement d'outil n'est proposé que si l'audit montre que l'outil actuel bloque l'automatisation.",
+  },
+  {
+    question: "L'IA va-t-elle remplacer une partie de mon équipe ?",
+    answer:
+      "Ce n'est pas l'objectif. L'IA prend en charge des tâches répétitives : préparer un document, trier un message, relancer un devis. Les décisions, la relation avec les clients et le savoir-faire métier restent entre les mains de vos équipes, qui gagnent du temps pour s'y consacrer.",
   },
   {
     question: 'Combien coûte un accompagnement en IA ?',
@@ -243,6 +272,35 @@ export default function AgenceIARouenPage() {
                   <p style={{ fontSize: 14, lineHeight: 1.7, color: 'var(--ink-dim)' }}>{u.desc}</p>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CHANTIER TYPE */}
+        <section style={section}>
+          <div className="wrap split split-16" style={{ display: 'grid', gap: 'clamp(30px,6vw,80px)', alignItems: 'start' }}>
+            <p style={mono}>Un premier chantier type</p>
+            <div>
+              <h2 style={h2Style}>Exemple : automatiser la relance des devis.</h2>
+              <p style={{ ...body, marginBottom: 32 }}>
+                La relance des devis est souvent le premier chantier d&apos;une PME, parce que la tâche revient chaque
+                semaine, suit toujours la même logique et se mesure facilement. Voici comment il se déroule, sans
+                promesse de résultat chiffré : le gain dépend de votre volume de devis et de la façon dont ils sont
+                suivis aujourd&apos;hui.
+              </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(22px,2.4vw,30px)' }}>
+                {chantier.map((c) => (
+                  <div key={c.title} style={{ borderTop: '1px solid var(--line)', paddingTop: 18 }}>
+                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(19px,1.8vw,24px)', fontWeight: 400, color: 'var(--ink)', lineHeight: 1.25, marginBottom: 10 }}>{c.title}</h3>
+                    <p style={body}>{c.desc}</p>
+                  </div>
+                ))}
+              </div>
+              <p style={{ ...body, marginTop: 32 }}>
+                Le même raisonnement s&apos;applique aux relances de factures et au tri des demandes entrantes. Le
+                détail de ce que l&apos;IA prend en charge figure sur la page{' '}
+                <Link href="/services/ia" style={link}>IA &amp; automatisation</Link>.
+              </p>
             </div>
           </div>
         </section>

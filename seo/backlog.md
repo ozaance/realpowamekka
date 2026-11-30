@@ -78,10 +78,15 @@ puis met ce fichier à jour. Abdoulaye peut réordonner, ajouter ou supprimer li
       `ia-btp-gagner-du-temps`) ; enrichir d'une section utile aux PME (exemple de premier
       chantier d'automatisation, sans cas client inventé). Ne jamais promettre de rendez-vous
       sur place, ni ajouter d'adresse ou de `LocalBusiness`.
+      **2026-11-30** : section « relance des devis » et 2 questions de FAQ ajoutées ; liens
+      entrants depuis les deux articles cités (fait). Prochaines pistes : un lien depuis
+      `/services/audit` ou `/services/systemes`, et ajuster title et description dès que
+      Search Console montre des impressions sur les requêtes locales.
 - [ ] **Demander l'indexation de `/agence-ia-rouen`** dans Search Console (inspection d'URL) après
       la mise en production : action humaine.
-- [ ] **Vercel Web Analytics toujours inactif** (404 au connecteur le 2026-11-27, comme les
-      2026-11-02 et 2026-11-09) : à activer côté tableau de bord Vercel si le trafic réel doit
+- [ ] **Vercel Web Analytics toujours inactif** (404 au connecteur le 2026-11-27 et le
+      2026-11-30, comme les 2026-11-02 et 2026-11-09 ; le composant est pourtant rendu depuis la
+      PR #56, il reste à activer la fonctionnalité dans le tableau de bord) : à activer côté tableau de bord Vercel si le trafic réel doit
       servir à prioriser. Les journaux d'exécution ne sont conservés qu'une heure (offre Hobby) :
       la recherche des 404 et 5xx en production reste partielle.
 
@@ -103,6 +108,9 @@ chiffrées utilisées), pas de statistique ou de chiffre inventé.
 1. **« Relancer ses devis automatiquement : ce que ça change sur un mois »**
    Intention : commerciale, cluster 3 (BTP). Concurrence faible.
    Angle : le calcul concret sur un carnet de devis type.
+   Note 2026-11-30 : `/agence-ia-rouen` présente déjà ce chantier en quatre étapes. L'article
+   doit aller plus loin (paramétrage, messages types, erreurs courantes) sans chiffre inventé ;
+   un « carnet de devis type » ne peut être qu'un exemple explicitement fictif.
    Lien pilier : `/services/ia`.
 
 2. **« Former ses équipes à l'IA sans bloquer la production »**
