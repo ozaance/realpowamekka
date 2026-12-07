@@ -530,6 +530,10 @@ html.preload .d3{animation-delay:.28s}html.preload .d4{animation-delay:.4s}html.
 .blog-post-body h2 { font-family: var(--font-display); font-size: clamp(20px, 2.5vw, 28px); font-weight: 400; color: var(--ink); margin: 48px 0 16px; }
 .blog-post-body p { margin-bottom: 20px; }
 .blog-post-body strong { color: var(--ink); font-weight: 600; }
+.blog-post-body ul, .blog-post-body ol { margin: 0 0 20px; padding-left: 1.4em; }
+.blog-post-body li { margin-bottom: 8px; }
+.blog-post-body blockquote { margin: 0 0 20px; padding: 4px 0 4px 18px; border-left: 2px solid var(--line-strong); }
+.blog-post-body blockquote p { margin-bottom: 0; }
 .blog-post-cta { margin-top: 64px; padding: 40px; background: var(--paper-light, #f8f8f5); border: 1px solid var(--line, rgba(0,0,0,0.08)); border-radius: 4px; }
 .blog-post-cta p { font-size: 17px; color: var(--ink); margin-bottom: 24px; line-height: 1.5; }
 

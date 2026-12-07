@@ -522,6 +522,9 @@ console.log('\n== Contenu et référencement');
   check('page /agence-ia-rouen : présente dans le sitemap, liée depuis l\'accueil et /services/ia', sitemapXml.includes('https://www.powamekka.com/agence-ia-rouen</loc>') && pagesTexte[0].includes('href="/agence-ia-rouen"') && iaHtml.includes('href="/agence-ia-rouen"'));
   const articlesRouen = await Promise.all(['/blog/par-ou-commencer-ia-entreprise', '/blog/ia-btp-gagner-du-temps'].map(async (u) => (await fetch(APP + u)).text()));
   check('page /agence-ia-rouen : liée depuis les articles « par où commencer » et « IA BTP », section chantier type présente', articlesRouen.every((h) => h.includes('href="/agence-ia-rouen"')) && rouenT.includes('automatiser la relance des devis'));
+  const relanceHtml = await (await fetch(APP + '/blog/relance-devis-automatique')).text();
+  const [auditHtml, systemesHtml] = await Promise.all(['/services/audit', '/services/systemes'].map(async (u) => (await fetch(APP + u)).text()));
+  check('article « relance automatique des devis » : publié, au sitemap, lié depuis /agence-ia-rouen et lien retour ; /agence-ia-rouen liée depuis /services/audit et /services/systemes', relanceHtml.includes('href="/agence-ia-rouen"') && !/[—–]/.test(strip5(relanceHtml.match(/<article[\s\S]*?<\/article>/)?.[0] ?? relanceHtml)) && sitemapXml.includes('https://www.powamekka.com/blog/relance-devis-automatique</loc>') && rouenHtml.includes('href="/blog/relance-devis-automatique"') && auditHtml.includes('href="/agence-ia-rouen"') && systemesHtml.includes('href="/agence-ia-rouen"'));
   check('badge de la carte recommandée : « Recommandé » (plus de « Le plus choisi »)', strip5(offresHtml).includes('Recommandé') && !strip5(offresHtml).includes('Le plus choisi'));
 }
 

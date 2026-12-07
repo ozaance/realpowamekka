@@ -299,7 +299,9 @@ export default function AgenceIARouenPage() {
               <p style={{ ...body, marginTop: 32 }}>
                 Le même raisonnement s&apos;applique aux relances de factures et au tri des demandes entrantes. Le
                 détail de ce que l&apos;IA prend en charge figure sur la page{' '}
-                <Link href="/services/ia" style={link}>IA &amp; automatisation</Link>.
+                <Link href="/services/ia" style={link}>IA &amp; automatisation</Link>. Pour aller plus loin sur ce
+                chantier (statuts à suivre, calendrier, messages types, erreurs à éviter), lisez notre guide de{' '}
+                <Link href="/blog/relance-devis-automatique" style={link}>la relance automatique des devis</Link>.
               </p>
             </div>
           </div>
