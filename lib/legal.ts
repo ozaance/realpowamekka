@@ -143,13 +143,11 @@ export const politiqueConfidentialite: LegalDocument = {
           list: [
             "Vercel Inc. : hébergement du site et mesure d'audience (Vercel Web Analytics) ;",
             'Resend : envoi des e-mails du site (demandes de contact, notifications de commande) ;',
-            'Namecheap (Private Email) : boîte de réception contact@powamekka.com ;',
+            'Namecheap (Private Email) : boîte contact@powamekka.com, gestion des échanges commerciaux et envoi des e-mails de prospection ;',
             'Mollie B.V. : paiement en ligne ;',
-            'WhatsApp (Meta) : seulement si vous choisissez ce canal ;',
-            'Google (service Gmail) : gestion des échanges commerciaux et envoi des e-mails de prospection.',
+            'WhatsApp (Meta) : seulement si vous choisissez ce canal.',
           ],
         },
-        "Pour Gmail, les conditions et la politique de confidentialité de Google s'appliquent (policies.google.com/privacy).",
       ],
     },
     {
@@ -171,7 +169,6 @@ export const politiqueConfidentialite: LegalDocument = {
       blocks: [
         "Certains prestataires techniques sont établis hors de l'Union européenne, notamment aux États-Unis. Ces transferts s'appuient sur les garanties prévues par le RGPD : décision d'adéquation, comme le cadre de protection des données UE-États-Unis, ou clauses contractuelles types de la Commission européenne.",
         "Vercel déclare adhérer au cadre de protection des données UE-États-Unis et utiliser les clauses contractuelles types.",
-        "Google indique que Google LLC adhère à ce même cadre et qu'il recourt aux clauses contractuelles types lorsque c'est nécessaire (policies.google.com/privacy/frameworks).",
       ],
     },
     {
