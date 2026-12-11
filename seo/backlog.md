@@ -78,10 +78,21 @@ puis met ce fichier à jour. Abdoulaye peut réordonner, ajouter ou supprimer li
       `ia-btp-gagner-du-temps`) ; enrichir d'une section utile aux PME (exemple de premier
       chantier d'automatisation, sans cas client inventé). Ne jamais promettre de rendez-vous
       sur place, ni ajouter d'adresse ou de `LocalBusiness`.
+      **2026-11-30** : section « relance des devis » et 2 questions de FAQ ajoutées ; liens
+      entrants depuis les deux articles cités (fait). Prochaines pistes : un lien depuis
+      `/services/audit` ou `/services/systemes`, et ajuster title et description dès que
+      Search Console montre des impressions sur les requêtes locales.
+      **2026-12-07** : première impression sur « agence ia rouen » (position 64, page indexée).
+      Pastilles ajoutées sur `/services/audit` et `/services/systemes`, lien croisé avec le
+      nouvel article sur la relance des devis (fait). Prochaines pistes : attendre des
+      impressions répétées avant de retoucher title et description ; envisager une section
+      « questions à poser avant de choisir un prestataire IA », utile aux PME, sans comparatif
+      de concurrents nommés.
 - [ ] **Demander l'indexation de `/agence-ia-rouen`** dans Search Console (inspection d'URL) après
       la mise en production : action humaine.
-- [ ] **Vercel Web Analytics toujours inactif** (404 au connecteur le 2026-11-27, comme les
-      2026-11-02 et 2026-11-09) : à activer côté tableau de bord Vercel si le trafic réel doit
+- [ ] **Vercel Web Analytics toujours inactif** (404 au connecteur le 2026-11-27 et le
+      2026-11-30, comme les 2026-11-02 et 2026-11-09 ; le composant est pourtant rendu depuis la
+      PR #56, il reste à activer la fonctionnalité dans le tableau de bord) : à activer côté tableau de bord Vercel si le trafic réel doit
       servir à prioriser. Les journaux d'exécution ne sont conservés qu'une heure (offre Hobby) :
       la recherche des 404 et 5xx en production reste partielle.
 
@@ -100,20 +111,19 @@ la consolidation du 2026-11-23 (`content/blog/combien-coute-automatisation-pme.m
 5 liens sortants + 3 liens entrants (repris des PR #10 et #11). Fourchettes de prix reprises de `lib/offers.ts` (seules valeurs
 chiffrées utilisées), pas de statistique ou de chiffre inventé.
 
-1. **« Relancer ses devis automatiquement : ce que ça change sur un mois »**
-   Intention : commerciale, cluster 3 (BTP). Concurrence faible.
-   Angle : le calcul concret sur un carnet de devis type.
-   Lien pilier : `/services/ia`.
+~~**« Relancer ses devis automatiquement »**~~
+Publié le 2026-12-07 (`content/blog/relance-devis-automatique.md`), cluster 3, lié depuis
+`/agence-ia-rouen`.
 
-2. **« Former ses équipes à l'IA sans bloquer la production »**
+1. **« Former ses équipes à l'IA sans bloquer la production »**
    Intention : informationnelle, cluster 5.
    Lien pilier : `/services/formation`.
 
-3. **« MVP ou site vitrine : ce dont vous avez réellement besoin pour lancer »**
+2. **« MVP ou site vitrine : ce dont vous avez réellement besoin pour lancer »**
    Intention : transactionnelle, cluster 7.
    Lien pilier : `/offres`.
 
-4. **« Un audit stratégique PME, ça contient quoi et ça prend combien de temps »**
+3. **« Un audit stratégique PME, ça contient quoi et ça prend combien de temps »**
    Ajouté le 2026-11-09, faute de requête GSC nouvelle à exploiter ce cycle (voir
    `seo/journal.md`) : priorisé au jugement à partir de `seo/strategie.md`, cluster 4.
    Intention : commerciale, complète naturellement l'article sur le coût de l'automatisation
@@ -126,6 +136,12 @@ chiffrées utilisées), pas de statistique ou de chiffre inventé.
 ## Idées non priorisées
 
 À faire remonter dans la file quand les données Search Console les confirment.
+
+- **Coût de l'automatisation** (signal GSC du 2026-12-07, une impression chacune) :
+  « tarif automatisation entreprise » en position 20 et une question longue sur le coût d'un
+  accompagnement IA pour les PME en position 2, sur `combien-coute-automatisation-pme`. Si ces
+  requêtes se répètent, retravailler le title et ajouter un intertitre « combien coûte un
+  accompagnement IA ».
 
 - Étude de cas anonymisée, à écrire uniquement à partir d'une mission réelle validée par Abdoulaye.
 - Page glossaire « le vocabulaire de l'IA pour dirigeants », si le cluster 1 progresse.

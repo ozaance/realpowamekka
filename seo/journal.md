@@ -27,6 +27,114 @@ Format d'une entrée :
 
 ---
 
+## 2026-12-07 : Première impression sur « agence ia rouen », article relance des devis
+
+Cycle ajouté sur la branche `seo/2026-11-30` (PR #57 encore ouverte, sans conflit avec `main`),
+conformément à l'étape 1 du SKILL : pas de nouvelle PR.
+
+**Chiffres (28 j, Search Console, période 2026-11-06 → 2026-12-04, export `seo-data` du 2026-12-07)**
+- Clics : 3, tous sur l'accueil (2 attribués à la requête « powamekka »), contre 1 à la période
+  précédente. Impressions : 37 sur tout le site, contre 15.
+- **Première impression sur « agence ia rouen »** : 1 impression, `/agence-ia-rouen`, position 64.
+  La page est donc indexée et commence à être testée sur la requête prioritaire. Rien sur
+  « ia rouen » pour l'instant. Volume trop faible pour toucher au title ou à la description.
+- `/blog/combien-coute-automatisation-pme` : 5 impressions, position moyenne 9,8, dont
+  « tarif automatisation entreprise » (position 20) et une question longue sur le coût d'un
+  accompagnement IA pour les PME (position 2). Une impression chacune : à surveiller, pas à
+  optimiser.
+- Le reste reste la marque « powamekka » (accueil, `/faq`, `/blog`, `/cgv`, `/mentions-legales`,
+  `/services/sites`).
+- Vercel Web Analytics : toujours 404 « Web Analytics not found » au connecteur. Aucune donnée de
+  trafic réel.
+
+**Erreurs 404 et 5xx**
+- Vercel : aucune erreur d'exécution sur les 7 derniers jours (`get_runtime_errors`).
+- Production sondée via le connecteur Vercel : les 18 URL du sitemap, `/robots.txt`, `/merci`
+  (noindex) et `/og-image.jpg` répondent 200 ; `https://powamekka.com/` redirige en 308 vers `www` ;
+  une URL inexistante renvoie un 404 en `noindex`. Aucune anomalie.
+
+**Actions**
+- Article publié : « Relance automatique des devis : la mettre en place sans fâcher »
+  (`content/blog/relance-devis-automatique.md`, environ 1 480 mots, catégorie « BTP & IA »).
+  Va plus loin que la section de `/agence-ia-rouen` : statuts à suivre, calendrier en trois
+  messages, trois modèles de messages (nom et chantier explicitement fictifs), cinq erreurs
+  courantes, relevé avant/après sur les chiffres de l'entreprise. Aucun taux, statistique ni cas
+  client. 6 liens internes (`/services/systemes`, `/services/ia`, `/services/audit`,
+  `/agence-ia-rouen`, deux articles).
+- `/agence-ia-rouen` : lien vers l'article depuis la section « relance des devis » (le nouvel
+  article est ainsi lié depuis une page existante, en plus de `/blog` et du sitemap).
+- Liens entrants vers `/agence-ia-rouen` : pastille « IA à Rouen » ajoutée sur `/services/audit`
+  et `/services/systemes` (piste du cycle précédent). La page reçoit désormais des liens de
+  l'accueil, de trois pages de service et de trois articles.
+- `styles/hikari-v2.css` : les listes et citations des articles n'avaient ni retrait ni puces
+  visibles (reset global `padding:0`), ce qui touchait déjà `systeme-digital-pme-guide-2026`.
+  Retrait, espacement et filet de citation ajoutés sur `.blog-post-body` uniquement.
+- Test d'intégration ajouté (article, sitemap, liens croisés). `tsc`, `npm run build` passent ;
+  `npm run test:integration` : 159 réussis, 0 échec. Rendu mobile de l'article vérifié
+  (capture locale, pas de défilement horizontal).
+
+**Hypothèse testée**
+- Un article utile sur la relance des devis, lié à `/agence-ia-rouen` dans les deux sens,
+  renforce la page locale et capte des requêtes « relance devis » du cluster 3 → à réévaluer le
+  2027-01-04. L'hypothèse du 2026-11-27 progresse : la page est indexée et apparaît sur
+  « agence ia rouen » (position 64).
+
+**À faire côté responsable (humain)** : valider la Preview (nouvel article, pastilles sur deux
+pages de service, style des listes du blog) ; activer Web Analytics dans le tableau de bord Vercel.
+
+**PR** : #57 (commit ajouté)
+
+---
+
+## 2026-11-30 : Renforcement de « IA à Rouen » (contenu, liens entrants)
+
+**Chiffres (28 j, Search Console, période 2026-10-30 → 2026-11-27, export `seo-data` du 2026-11-30)**
+- Clics : 1 (accueil, requête « powamekka », position 1), contre 1 à la période précédente.
+- Impressions : 15 sur tout le site (11 accueil, position moyenne 1,7 ; 2 `/blog`, position 8,5 ;
+  2 `/faq`, position 3), contre 16. Les pages de service et les articles ne remontent plus.
+- Toujours une seule requête visible (marque). Aucune requête « rouen » : la page
+  `/agence-ia-rouen` n'apparaît pas encore (mise en ligne le 2026-11-27, la fenêtre de l'export
+  s'arrête au même jour). Trop tôt pour juger, conformément au délai de 2 à 8 semaines.
+- Vercel Web Analytics : toujours 404 « Web Analytics not found » au connecteur, alors que le
+  composant `Analytics` est bien rendu depuis la PR #56. La fonctionnalité n'est donc pas encore
+  activée côté tableau de bord Vercel : aucune donnée de trafic réel.
+
+**Erreurs 404 et 5xx**
+- Vercel : aucune erreur d'exécution sur les 7 derniers jours (`get_runtime_errors`), aucun
+  journal sur les 30 dernières minutes (rétention d'une heure, offre Hobby).
+- Production sondée URL par URL via le connecteur Vercel (nouveau : l'accès fonctionne) : les
+  18 URL du sitemap, `/robots.txt`, `/merci` (noindex) et `/og-image.jpg` répondent 200 ;
+  `https://powamekka.com/` redirige en 308 vers `www` ; une URL inexistante renvoie bien un 404
+  en `noindex`. Seul 404 relevé : `/og-image.png`, attendu (fichier remplacé par `og-image.jpg`
+  le 2026-11-09, plus aucune référence dans le code).
+
+**Actions**
+- `/agence-ia-rouen` : nouvelle section « Exemple : automatiser la relance des devis » (ce qui
+  est regardé d'abord, ce qui est automatisé, ce qui reste au dirigeant, comment juger le
+  résultat sur ses propres chiffres), sans chiffre, délai ni cas client. FAQ portée de 6 à 8
+  questions (changer de logiciel, remplacement des équipes), reprises dans le `FAQPage`.
+- Liens entrants contextuels vers `/agence-ia-rouen` depuis
+  `par-ou-commencer-ia-entreprise` et `ia-btp-gagner-du-temps` (la page reçoit désormais des
+  liens de l'accueil, de `/services/ia` et de deux articles).
+- Test d'intégration ajouté : liens depuis les deux articles et présence de la section.
+  158 tests réussis, 0 échec. `tsc` et `npm run build` passent.
+- Pas d'article de blog ce cycle : le cycle reste consacré à la page prioritaire. Le premier
+  article du backlog (relance des devis) reste en tête ; la section ajoutée sur la page locale
+  en reprend l'angle de façon courte, l'article devra donc aller plus loin (paramétrage,
+  messages types, erreurs courantes) pour ne pas la répéter.
+
+**Hypothèse testée**
+- Plus de contenu propre et quatre liens entrants accélèrent l'indexation de `/agence-ia-rouen`
+  et son apparition sur « ia rouen » / « agence ia rouen » → à réévaluer le 2026-12-28.
+
+**À faire côté responsable (humain)** : valider la Preview (changement visuel sur
+`/agence-ia-rouen`) ; demander l'indexation de `/agence-ia-rouen` dans Search Console si ce
+n'est pas fait ; activer Web Analytics dans le tableau de bord Vercel (le code est en place).
+
+**PR** : cycle du 2026-11-30
+
+---
+
 ## 2026-11-27 : Page « IA à Rouen » (priorité « ia rouen », « agence ia rouen »)
 
 **Chiffres (28 j, Search Console, période 2026-10-23 → 2026-11-20, export `seo-data` du 2026-11-23)**
