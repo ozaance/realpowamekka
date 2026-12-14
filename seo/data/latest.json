@@ -1,30 +1,38 @@
 {
   "site": "sc-domain:powamekka.com",
-  "generatedAt": "2026-12-07T02:15:07.989Z",
+  "generatedAt": "2026-12-14T09:20:43.718Z",
   "period": {
-    "startDate": "2026-11-06",
-    "endDate": "2026-12-04"
+    "startDate": "2026-11-13",
+    "endDate": "2026-12-11"
   },
   "queries": [
     {
       "query": "powamekka",
       "page": "https://www.powamekka.com/",
       "clicks": 2,
-      "impressions": 7,
-      "ctr": 0.2857142857142857,
-      "position": 1.7142857142857144
+      "impressions": 8,
+      "ctr": 0.25,
+      "position": 1.625
     },
     {
       "query": "agence ia rouen",
       "page": "https://www.powamekka.com/agence-ia-rouen",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 2,
       "ctr": 0,
-      "position": 64
+      "position": 52
     },
     {
       "query": "combien coûte un accompagnement ia pour entreprises pour les pme ?",
       "page": "https://www.powamekka.com/blog/combien-coute-automatisation-pme",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "powamekka",
+      "page": "https://www.powamekka.com/agence-ia-rouen",
       "clicks": 0,
       "impressions": 1,
       "ctr": 0,
@@ -71,6 +79,22 @@
       "position": 2
     },
     {
+      "query": "powamekka",
+      "page": "https://www.powamekka.com/services/systemes",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
+    },
+    {
+      "query": "powamekka cafe",
+      "page": "https://www.powamekka.com/",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5
+    },
+    {
       "query": "tarif automatisation entreprise",
       "page": "https://www.powamekka.com/blog/combien-coute-automatisation-pme",
       "clicks": 0,
@@ -83,16 +107,16 @@
     {
       "page": "https://www.powamekka.com/",
       "clicks": 3,
-      "impressions": 16,
-      "ctr": 0.1875,
-      "position": 1.9375
+      "impressions": 21,
+      "ctr": 0.14285714285714285,
+      "position": 5.9523809523809526
     },
     {
       "page": "https://www.powamekka.com/agence-ia-rouen",
       "clicks": 0,
-      "impressions": 1,
+      "impressions": 3,
       "ctr": 0,
-      "position": 64
+      "position": 35.333333333333336
     },
     {
       "page": "https://www.powamekka.com/blog",
@@ -116,6 +140,13 @@
       "position": 6
     },
     {
+      "page": "https://www.powamekka.com/confidentialite",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
       "page": "https://www.powamekka.com/faq",
       "clicks": 0,
       "impressions": 6,
@@ -135,6 +166,13 @@
       "impressions": 2,
       "ctr": 0,
       "position": 2.5
+    },
+    {
+      "page": "https://www.powamekka.com/services/systemes",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2
     }
   ]
 }
