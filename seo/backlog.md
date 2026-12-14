@@ -72,7 +72,9 @@ puis met ce fichier à jour. Abdoulaye peut réordonner, ajouter ou supprimer li
 - [x] ~~**Page locale « IA à Rouen »**~~ Créée le 2026-11-27 : `/agence-ia-rouen` (title et H1
       avec « IA à Rouen », FAQ, `Service` + `BreadcrumbList` + `FAQPage`, sitemap, liens depuis
       l'accueil et `/services/ia`).
-- [ ] **Renforcer `/agence-ia-rouen`** aux cycles suivants (requêtes « ia rouen », « agence ia
+- [ ] **Renforcer `/agence-ia-rouen`** aux cycles suivants (liens entrants ajoutés depuis
+      `/services/formation` et `combien-coute-automatisation-pme` le 2026-12-14 ; reste
+      `systeme-digital-pme-guide-2026` et `/faq`) (requêtes « ia rouen », « agence ia
       rouen ») : suivre sa position dans Search Console dès qu'elle apparaît ; ajouter des liens
       entrants contextuels depuis les articles (`par-ou-commencer-ia-entreprise`,
       `ia-btp-gagner-du-temps`) ; enrichir d'une section utile aux PME (exemple de premier
@@ -88,6 +90,15 @@ puis met ce fichier à jour. Abdoulaye peut réordonner, ajouter ou supprimer li
       impressions répétées avant de retoucher title et description ; envisager une section
       « questions à poser avant de choisir un prestataire IA », utile aux PME, sans comparatif
       de concurrents nommés.
+- [x] ~~**Erreur 500 sur tout article de blog inexistant**~~ Corrigé le 2026-12-14 :
+      `dynamicParams = false` sur `app/blog/[slug]/page.tsx`, test d'intégration ajouté.
+- [ ] **Erreur 500 sur `/offres%5C` en production** (barre oblique inverse finale, 2 occurrences
+      le 2026-12-08, reproduite le 2026-12-14). En local la même adresse renvoie 404 : cause côté
+      hébergement Vercel, aucun lien interne concerné. Impact SEO faible. Si l'erreur se répète,
+      tester sur une Preview une redirection des adresses finissant par `\` ou un `proxy.ts`,
+      sans toucher au code de paiement.
+- [ ] **Export Search Console non exécuté la semaine du 2026-12-14** : vérifier l'onglet Actions
+      (`seo-gsc-export.yml`) si `latest.json` n'est pas mis à jour au prochain cycle.
 - [ ] **Demander l'indexation de `/agence-ia-rouen`** dans Search Console (inspection d'URL) après
       la mise en production : action humaine.
 - [ ] **Vercel Web Analytics toujours inactif** (404 au connecteur le 2026-11-27 et le
