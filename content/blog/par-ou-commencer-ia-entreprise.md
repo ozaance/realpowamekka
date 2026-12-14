@@ -68,7 +68,7 @@ Concrètement, la séquence qui évite ces trois erreurs tient en quatre étapes
 
 D'abord, le diagnostic : lister les tâches répétitives qui mangent le plus de temps, sans présupposer la solution. Ensuite, la priorisation : parmi ces tâches, identifier celles où un gain rapide et mesurable est possible, et laisser les autres de côté pour l'instant. Puis le pilote : mettre en place une seule automatisation, sur un seul processus, et mesurer le résultat avant d'étendre. Enfin, l'extension et la formation : une fois le pilote validé et stable, l'étendre aux processus voisins, et former les équipes sur un système qui ne bougera plus la semaine suivante.
 
-C'est exactement ce que couvre notre offre [IA & Automatisation](/services/ia) : rédaction de devis, relances, tri des messages, rapports automatiques. Chaque brique est choisie pour répondre à un point de friction identifié, pas pour suivre une tendance.
+C'est exactement ce que couvre notre offre [IA & Automatisation](/services/ia) : rédaction de devis, relances, tri des messages, rapports automatiques. Chaque brique est choisie pour répondre à un point de friction identifié, pas pour suivre une tendance. Powamekka exerce son activité à Rouen et mène ces missions entièrement à distance : [la page IA à Rouen](/agence-ia-rouen) détaille le déroulé d'un premier chantier, la relance des devis.
 
 Cette séquence change deux choses. D'abord, elle évite de payer pour des outils qui ne seront jamais vraiment utilisés : c'est le coût caché le plus fréquent des projets IA lancés sans diagnostic préalable. Ensuite, elle donne une mesure claire de ce qui fonctionne avant d'investir plus loin, plutôt qu'un pari global sur l'ensemble de l'entreprise.
 

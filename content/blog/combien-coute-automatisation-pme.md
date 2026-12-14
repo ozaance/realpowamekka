@@ -77,3 +77,5 @@ Si vous avez un problème précis et identifié, une prestation ponctuelle suffi
 Dans les deux cas, le réflexe à éviter est de demander un devis pour « automatiser l'entreprise » sans périmètre. Aucun prestataire sérieux ne peut chiffrer ça correctement, et celui qui le fait quand même devine, à vos frais.
 
 Un [audit stratégique](/services/audit) dure peu de temps et vous donne un plan d'action chiffré, avant tout engagement plus large.
+
+Powamekka exerce son activité à Rouen et accompagne ses clients uniquement à distance. La page [IA à Rouen](/agence-ia-rouen) détaille les usages concrets de l'IA pour une PME et le déroulé d'un accompagnement.

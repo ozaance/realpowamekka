@@ -5,6 +5,10 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { blogPostingJsonLd, breadcrumbJsonLd, jsonLdScript } from '@/lib/schema';
 
+// Seuls les articles présents dans content/blog existent : toute autre adresse
+// /blog/<slug> renvoie la page 404 du site (avant : erreur 500, fichier introuvable).
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return getAllPosts().map(p => ({ slug: p.slug }));
 }

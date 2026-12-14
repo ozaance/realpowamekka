@@ -53,6 +53,7 @@ export default function FormationPage() {
         { label: 'Systèmes Digitaux', href: '/services/systemes' },
         { label: 'IA & Automatisation', href: '/services/ia' },
         { label: 'Sites Premium', href: '/services/sites' },
+        { label: 'IA à Rouen', href: '/agence-ia-rouen' },
       ]}
       />
     </>
