@@ -27,6 +27,72 @@ Format d'une entrée :
 
 ---
 
+## 2026-12-21 : « agence ia rouen » passe de la position 64 à 45, nouvelle section et deux liens
+
+Cycle ajouté sur la branche `seo/2026-11-30` (PR #57 toujours ouverte, sans conflit avec `main`,
+seule branche SEO en attente), conformément à l'étape 1 du SKILL : pas de nouvelle PR.
+
+**Chiffres (28 j, Search Console, période 2026-11-20 → 2026-12-18, export `seo-data` du 2026-12-21)**
+- Clics : 3, tous sur l'accueil (1 attribué à « powamekka »), comme à la période précédente.
+  Impressions : 54 sur tout le site, contre 37.
+- **« agence ia rouen » : 4 impressions, position moyenne 44,75** (contre 1 impression en position
+  64). `/agence-ia-rouen` totalise 6 impressions, position moyenne 35,8 (dont « powamekka » en
+  position 2). Toujours rien sur « ia rouen ». La page progresse alors que ses enrichissements de
+  la PR #57 ne sont pas encore en ligne.
+- `/blog/combien-coute-automatisation-pme` : 5 impressions, position 9,8 (mêmes requêtes qu'au
+  2026-12-07, une impression chacune). `/faq` : 6 impressions, position 5,5 (marque).
+- « powamekka cafe » réapparaît (2 impressions, position 6,5, accueil) : voir les idées non
+  priorisées du backlog, rien à corriger dans le code.
+- Volume encore trop faible pour retoucher title ou description : 4 impressions ne disent pas
+  quel extrait Google affiche ni pourquoi il n'est pas cliqué.
+- Correction du journal du 2026-12-14 : l'export de cette semaine-là a bien tourné, mais à
+  09:20 UTC, après le cycle (05:11 UTC). Pas de panne de l'Action.
+- Vercel Web Analytics : toujours 404 « Web Analytics not found » sur le projet `realpowamekka`.
+
+**Erreurs 404 et 5xx**
+- Vercel (`get_runtime_errors`, 7 jours) : trois groupes d'erreurs, tous datés du 2026-12-14
+  entre 05:09 et 05:10 UTC, c'est-à-dire les sondes du cycle précédent (article inexistant et
+  `/offres%5C`). Aucune erreur provoquée par un vrai visiteur cette semaine.
+- Production sondée via le connecteur Vercel : `sitemap.xml` (18 URL) et `robots.txt` répondent
+  200. Une adresse `/blog/<slug>` inexistante renvoie toujours **500** en production : le correctif
+  (`dynamicParams = false`) est dans la PR #57, pas encore fusionnée. En local, sur la branche, la
+  même adresse renvoie 404 (test d'intégration).
+- `/offres%5C` : pas de nouvelle occurrence en dehors de la sonde. Laissé au backlog.
+
+**Actions**
+- `/agence-ia-rouen` : nouvelle section « Six questions à poser à une agence IA avant de signer »
+  (tâche de départ, outils, données et accès, validation humaine avant envoi, méthode de mesure,
+  autonomie à la fin de la mission), utile à une PME quel que soit le prestataire. Aucun
+  concurrent nommé, aucun chiffre, aucune promesse de résultat ; renvoi vers la restitution en
+  visioconférence de `/services/audit`, déjà décrite sur cette page de service.
+- Liens entrants vers `/agence-ia-rouen` (pistes restantes du backlog) :
+  - `/faq` : lien sous la réponse « Intervenez-vous partout en France ? ». Champ facultatif `link`
+    ajouté à `FaqItem` (`lib/faq.ts`), rendu par `app/faq/page.tsx` seulement ; le JSON-LD
+    `FAQPage` reste du texte brut.
+  - `systeme-digital-pme-guide-2026` : une phrase contextuelle dans « Par où commencer ».
+  La page reçoit désormais des liens de l'accueil, de `/faq`, des quatre pages de service
+  concernées et des cinq articles.
+- Test d'intégration ajouté (section présente, deux nouveaux liens). `npx tsc --noEmit` et
+  `npm run build` passent ; `npm run test:integration` : 161 réussis, 0 échec. Rendu mobile
+  (375 px) de `/agence-ia-rouen` et `/faq` vérifié en local : pas de défilement horizontal.
+- Pas d'article ce cycle : la PR #57 contient déjà un article non publié (relance des devis), pour
+  la même raison qu'au 2026-12-14.
+
+**Hypothèse testée**
+- La page progresse sur « agence ia rouen » avant même ses enrichissements : une fois la PR #57 en
+  ligne (contenu, onze liens entrants), elle devrait passer sous la position 30 et apparaître sur
+  « ia rouen » → à réévaluer le 2027-01-18, avec les hypothèses des 2026-11-30, 2026-12-07 et
+  2026-12-14.
+
+**À faire côté responsable (humain)** : valider la Preview (nouvelle section sur
+`/agence-ia-rouen`, lien sous une réponse de `/faq`) puis décider de la fusion de la PR #57 (quatre
+cycles en attente ; le correctif de l'erreur 500 du blog n'est pas en ligne tant qu'elle ne l'est
+pas) ; activer Web Analytics dans le tableau de bord Vercel.
+
+**PR** : #57 (commit ajouté)
+
+---
+
 ## 2026-12-14 : Erreurs 500 sur le blog corrigées, deux liens vers « IA à Rouen »
 
 Cycle ajouté sur la branche `seo/2026-11-30` (PR #57 toujours ouverte, sans conflit avec `main`),

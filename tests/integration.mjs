@@ -529,6 +529,8 @@ console.log('\n== Contenu et référencement');
   const formationHtml = await (await fetch(APP + '/services/formation')).text();
   const coutHtml = await (await fetch(APP + '/blog/combien-coute-automatisation-pme')).text();
   check('article de blog inexistant : 404 (et non 500) ; /agence-ia-rouen liée depuis /services/formation et l\'article sur le coût', blogInconnu.status === 404 && formationHtml.includes('href="/agence-ia-rouen"') && coutHtml.includes('href="/agence-ia-rouen"'), `(${blogInconnu.status})`);
+  const [faqHtmlRouen, systemeHtml] = await Promise.all(['/faq', '/blog/systeme-digital-pme-guide-2026'].map(async (u) => (await fetch(APP + u)).text()));
+  check('/agence-ia-rouen : section « questions à poser » présente, liée depuis /faq et l\'article sur le système digital', rouenT.includes('Six questions à poser à une agence IA') && faqHtmlRouen.includes('href="/agence-ia-rouen"') && systemeHtml.includes('href="/agence-ia-rouen"'));
   check('badge de la carte recommandée : « Recommandé » (plus de « Le plus choisi »)', strip5(offresHtml).includes('Recommandé') && !strip5(offresHtml).includes('Le plus choisi'));
 }
 

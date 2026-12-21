@@ -107,6 +107,13 @@ export default function FaqPage() {
                     <p style={{ fontSize: 15, lineHeight: 1.75, color: 'var(--ink-dim)', maxWidth: '62ch' }}>
                       {item.answer}
                     </p>
+                    {item.link && (
+                      <p style={{ fontSize: 15, lineHeight: 1.75, marginTop: 10, maxWidth: '62ch' }}>
+                        <Link href={item.link.href} style={{ color: 'var(--gold)' }}>
+                          {item.link.label}
+                        </Link>
+                      </p>
+                    )}
                   </div>
                 ))}
               </div>

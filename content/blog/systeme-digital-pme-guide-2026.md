@@ -74,7 +74,7 @@ Refonte complète des processus, nouveau logiciel ERP, formation de toute l'équ
 
 La bonne approche est inverse : identifier les 2 ou 3 points de friction les plus coûteux, les résoudre complètement, mesurer le gain, puis avancer.
 
-Un système digital ne se construit pas en une fois. Il s'installe progressivement, brique par brique, en restant utilisable à chaque étape.
+Un système digital ne se construit pas en une fois. Il s'installe progressivement, brique par brique, en restant utilisable à chaque étape. Les premières briques sont souvent des automatisations simples, comme la relance des devis ou le tri des demandes entrantes : c'est le point de départ de notre [accompagnement en IA à Rouen et partout en France](/agence-ia-rouen), mené entièrement à distance.
 
 ## Par où commencer concrètement
 

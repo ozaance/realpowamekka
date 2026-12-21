@@ -90,6 +90,12 @@ puis met ce fichier à jour. Abdoulaye peut réordonner, ajouter ou supprimer li
       impressions répétées avant de retoucher title et description ; envisager une section
       « questions à poser avant de choisir un prestataire IA », utile aux PME, sans comparatif
       de concurrents nommés.
+      **2026-12-21** : « agence ia rouen » à 4 impressions, position 44,75. Section « six questions
+      à poser à une agence IA » ajoutée ; liens depuis `/faq` et `systeme-digital-pme-guide-2026`
+      (fait : toutes les pistes de liens entrants sont traitées). Prochaines pistes : après mise
+      en ligne de la PR #57 et au moins 10 impressions sur les requêtes locales, revoir title et
+      description ; envisager une section sur les usages de l'IA propres aux entreprises de
+      services (le BTP est déjà bien couvert).
 - [x] ~~**Erreur 500 sur tout article de blog inexistant**~~ Corrigé le 2026-12-14 :
       `dynamicParams = false` sur `app/blog/[slug]/page.tsx`, test d'intégration ajouté.
 - [ ] **Erreur 500 sur `/offres%5C` en production** (barre oblique inverse finale, 2 occurrences
@@ -97,8 +103,9 @@ puis met ce fichier à jour. Abdoulaye peut réordonner, ajouter ou supprimer li
       hébergement Vercel, aucun lien interne concerné. Impact SEO faible. Si l'erreur se répète,
       tester sur une Preview une redirection des adresses finissant par `\` ou un `proxy.ts`,
       sans toucher au code de paiement.
-- [ ] **Export Search Console non exécuté la semaine du 2026-12-14** : vérifier l'onglet Actions
-      (`seo-gsc-export.yml`) si `latest.json` n'est pas mis à jour au prochain cycle.
+- [x] ~~**Export Search Console non exécuté la semaine du 2026-12-14**~~ Fausse alerte, vérifiée le
+      2026-12-21 : l'export a tourné le 2026-12-14 à 09:20 UTC, après le cycle. Celui du 2026-12-21
+      est bien présent.
 - [ ] **Demander l'indexation de `/agence-ia-rouen`** dans Search Console (inspection d'URL) après
       la mise en production : action humaine.
 - [ ] **Vercel Web Analytics toujours inactif** (404 au connecteur le 2026-11-27 et le

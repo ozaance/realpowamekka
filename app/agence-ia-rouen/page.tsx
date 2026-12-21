@@ -103,6 +103,35 @@ const chantier = [
   },
 ];
 
+// Questions utiles à une PME pour comparer des prestataires en IA, quels
+// qu'ils soient. Aucun concurrent nommé, aucun chiffre.
+const questionsChoix = [
+  {
+    title: 'Sur quelle tâche précise commencez-vous ?',
+    desc: "Un prestataire sérieux part d'une tâche identifiée chez vous (devis, relances, tri des demandes), pas d'un outil à vendre. S'il ne peut pas nommer le premier chantier après avoir écouté votre activité, la mission risque de rester abstraite.",
+  },
+  {
+    title: 'Avec quels outils allez-vous travailler ?',
+    desc: "Demandez si la solution s'appuie sur les logiciels que vous utilisez déjà ou si elle impose de tout changer. Demandez aussi ce qui se passe si l'un de ces outils change ses conditions ou ses tarifs.",
+  },
+  {
+    title: 'Où vont mes données, et qui y a accès ?',
+    desc: "Devis, coordonnées de clients, échanges par e-mail : ces informations passent par les outils d'IA. Vous devez savoir quels services les traitent, ce qui est conservé, et comment retirer les accès à la fin de la mission.",
+  },
+  {
+    title: 'Qui relit avant que quelque chose parte chez un client ?',
+    desc: "Une automatisation qui envoie seule un message ou un devis doit pouvoir être mise en pause. Faites préciser ce qui part automatiquement, ce qui attend votre validation, et comment vous corrigez une erreur.",
+  },
+  {
+    title: 'Comment saurai-je si cela fonctionne ?',
+    desc: "Méfiez-vous d'un gain promis à l'avance. La bonne réponse est une méthode : noter la situation de départ sur vos propres chiffres, puis comparer après quelques semaines d'usage.",
+  },
+  {
+    title: 'Que se passe-t-il à la fin de la mission ?',
+    desc: "Vos équipes doivent pouvoir utiliser et ajuster ce qui a été mis en place sans dépendre du prestataire pour chaque modification. Demandez quelle documentation et quelle formation sont prévues.",
+  },
+];
+
 const faq = [
   {
     question: 'Faut-il être installé à Rouen pour travailler avec Powamekka ?',
@@ -324,6 +353,34 @@ export default function AgenceIARouenPage() {
                 tâches par lesquelles commencer. Si vos outils ne se parlent pas, le{' '}
                 <Link href="/blog/systeme-digital-pme-guide-2026" style={link}>guide du système digital pour PME</Link>{' '}
                 explique comment les relier.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* CHOISIR UN PRESTATAIRE */}
+        <section style={section}>
+          <div className="wrap split split-16" style={{ display: 'grid', gap: 'clamp(30px,6vw,80px)', alignItems: 'start' }}>
+            <p style={mono}>Avant de choisir</p>
+            <div>
+              <h2 style={h2Style}>Six questions à poser à une agence IA avant de signer.</h2>
+              <p style={{ ...body, marginBottom: 32 }}>
+                Que vous travailliez avec nous ou avec un autre prestataire, à Rouen ou ailleurs, ces questions aident à
+                distinguer un accompagnement concret d&apos;une promesse générale. Les réponses doivent être claires dès le
+                premier échange.
+              </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(22px,2.4vw,30px)' }}>
+                {questionsChoix.map((q) => (
+                  <div key={q.title} style={{ borderTop: '1px solid var(--line)', paddingTop: 18 }}>
+                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(19px,1.8vw,24px)', fontWeight: 400, color: 'var(--ink)', lineHeight: 1.25, marginBottom: 10 }}>{q.title}</h3>
+                    <p style={body}>{q.desc}</p>
+                  </div>
+                ))}
+              </div>
+              <p style={{ ...body, marginTop: 32 }}>
+                Chez Powamekka, la restitution de{' '}
+                <Link href="/services/audit" style={link}>l&apos;audit stratégique</Link>, en visioconférence, sert
+                justement à poser ces questions et à valider les priorités avant toute mise en œuvre.
               </p>
             </div>
           </div>
