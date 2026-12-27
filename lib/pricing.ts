@@ -1,13 +1,11 @@
 /**
- * Grille tarifaire 2026 de POWAMEKKA (clientèle exclusivement professionnelle).
+ * Grille tarifaire 2026 de POWAMEKKA.
  *
- * PRÉPARÉE, PAS ENCORE BRANCHÉE. Ce module n'est importé nulle part : le site
- * affiche et Mollie encaisse toujours les montants de `lib/offers.ts`. Le
- * branchement (affichage HT et TTC, échéanciers, montants Mollie) fera l'objet
- * de PR dédiées, après validation.
+ * Source unique des prix, échéanciers et abonnements. La page de campagne et les textes de l'ouverture
+ * (lib/legal-ouverture.ts) y lisent leurs montants. Sur /offres et pour Mollie, elle ne remplace le catalogue de
+ * `lib/offers.ts` que si `PRICING_2026=1`.
  *
- * Montants en centimes d'euro, HT. Le TTC est calculé (TVA 20 %) et vérifié
- * contre la grille de référence fournie.
+ * Montants en centimes d'euro, HT. Le TTC est calculé (TVA 20 %) et vérifié contre la grille de référence fournie.
  */
 
 /** Taux de TVA facturé, en pourcentage. */
@@ -40,7 +38,7 @@ export type Tranche = { percent: number; due: string };
 
 const AT_ORDER = 'à la commande';
 
-/** Règle commune aux projets en plusieurs échéances. */
+/** Règle commune aux projets en plusieurs échéances, sauf la Landing page, dont le dernier tiers suit la livraison. */
 export const FINAL_PAYMENT_RULE =
   'Le dernier paiement est encaissé avant la mise en production et la remise des accès définitifs.';
 
@@ -68,7 +66,17 @@ export type GridOffer = {
 };
 
 export const GRID_2026: GridOffer[] = [
-  { id: 'landing-page', priceHT: 39000, schedule: [{ percent: 100, due: AT_ORDER }], hostingIncludedMonths: 12 },
+  {
+    // Trois fois 156 € TTC, accordées directement par POWAMEKKA (décision du 27 décembre 2026).
+    id: 'landing-page',
+    priceHT: 39000,
+    schedule: [
+      { percent: 100 / 3, due: AT_ORDER },
+      { percent: 100 / 3, due: 'à la livraison' },
+      { percent: 100 / 3, due: '30 jours après la livraison' },
+    ],
+    hostingIncludedMonths: 12,
+  },
   {
     id: 'site-vitrine',
     priceHT: 99000,
@@ -115,11 +123,11 @@ export const SERVICES_GRID_2026: GridService[] = [
   { id: 'migration-site', gridName: 'Migration et mise en ligne', priceHT: 25000 },
   {
     id: 'maintenance-site',
-    gridName: 'Maintenance de site (1 mois)',
+    // Décision du 27 décembre 2026 : l'ancienne « Maintenance de site (1 mois) » à 229 € HT devient une intervention
+    // sur devis (QUOTE_ONLY_IDS dans lib/offers.ts). Montant historique, jamais affiché ni encaissé.
+    gridName: 'Intervention technique ponctuelle',
     priceHT: 22900,
-    // Aucun volume horaire n'est inclus : ne jamais mentionner d'heures.
-    tagline:
-      "Une intervention ponctuelle d'un mois : mises à jour et corrections de votre site. Distincte de l'abonnement d'hébergement et de maintenance.",
+    tagline: "Une correction, une mise à jour ou un dépannage, chiffré selon l'état de votre site. Sans abonnement.",
   },
   // SEO & visibilité
   { id: 'optimisation-seo', gridName: 'Optimisation SEO', priceHT: 29000 },
@@ -157,24 +165,41 @@ export const SERVICES_GRID_2026: GridService[] = [
 /* ------------------------------------------------------------------ */
 
 /**
- * Abonnement après les 12 mois d'hébergement inclus (Landing page, Site
- * vitrine). Distinct de la prestation ponctuelle « Maintenance de site
- * (1 mois) » du catalogue à la carte.
+ * Abonnements proposés après les 12 mois d'hébergement inclus (Landing page, Site vitrine), aux professionnels et
+ * aux particuliers. Décision du 27 décembre 2026 : ils remplacent l'abonnement unique à 149 € HT par mois.
+ * Facultatifs, sans engagement annuel, sur accord préalable, préavis d'un mois. Les contrats déjà signés gardent
+ * leurs conditions. Distincts de l'« Intervention technique ponctuelle » du catalogue à la carte, sur devis.
+ *
+ * Prix décidés en TTC (19,90 € et 99 €) ; le HT est stocké, comme dans le reste de la grille, et `toTTC` les
+ * retrouve au centime. Facturer mois par mois : 12 mois regroupés à 16,58 € HT donneraient 5 centimes d'écart.
  */
-export const HOSTING_SUBSCRIPTION = {
+const ESSENTIEL = ['Hébergement du site', 'Certificat SSL', 'Surveillance de la disponibilité', 'Sauvegarde hebdomadaire, conservée 30 jours'];
+
+export const HOSTING = {
   appliesTo: ['landing-page', 'site-vitrine'] as const,
   includedMonths: 12,
   fromMonth: 13,
-  monthlyHT: 14900,
-  includes: [
-    'Hébergement',
-    'Suivi technique',
-    'Sauvegardes, lorsque disponibles',
-    "Petites corrections et mises à jour, dans la limite d'une heure par mois",
-    'Support par e-mail',
+  /** Le client est prévenu ce nombre de jours avant la fin des mois inclus. */
+  reminderDays: 60,
+  plans: [
+    { id: 'essentiel', name: 'Hébergement essentiel', monthlyHT: 1658, includes: ESSENTIEL },
+    {
+      id: 'maintenance',
+      name: 'Maintenance et accompagnement',
+      monthlyHT: 8250,
+      includes: [
+        "Tout l'hébergement essentiel",
+        'Maintenance technique',
+        'Mises à jour de sécurité',
+        'Assistance technique les jours ouvrés',
+        // Jamais illimité ni reportable (décision du 27 décembre 2026).
+        '1 heure de modifications mineures par mois, non reportable',
+        'Un échange personnalisé de 30 minutes par trimestre',
+      ],
+    },
   ],
   excludes: ['Nouvelles fonctionnalités', 'Refontes', 'Licences', 'Noms de domaine', "Consommations d'API"],
-} as const;
+};
 
 /** Mention à faire figurer quand les coûts tiers ne sont pas inclus. */
 export const THIRD_PARTY_EXCLUSION =
