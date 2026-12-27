@@ -102,12 +102,13 @@ export const confidentialiteOuverture: LegalDocument = statut({
             list: [
               "Données : nom et prénom, e-mail, téléphone, profil (particulier ou professionnel), type de projet, budget et délai souhaités, souhait d'être rappelé, date de la demande et publicité d'origine.",
               "Finalité : répondre à votre demande et établir un devis gratuit, sans engagement. Ces réponses ne servent pas à vous envoyer d'autres publicités.",
-              "Où elles arrivent : l'espace Prospects (Leads Center) de notre page Meta, le tableau de suivi interne de POWAMEKKA, puis notre boîte contact@powamekka.com pour les échanges. À la fin de la conservation, nous les supprimons de ces trois endroits, sauf les exceptions décrites plus bas.",
+              "Où elles arrivent : l'espace Prospects (Leads Center) de notre page Meta, le tableau de suivi interne de POWAMEKKA, puis notre boîte contact@powamekka.com pour les échanges.",
               "Accès : le responsable de POWAMEKKA et, le cas échéant, les personnes qu'il autorise expressément.",
               `Conservation : ${PROSPECTS_12_MOIS}.`,
             ],
           },
           "Rôle de chacun : POWAMEKKA est responsable de l'utilisation qu'elle fait de vos réponses. Meta Platforms Ireland Limited fournit le formulaire et l'espace Prospects, et traite aussi des données pour ses propres besoins, sous sa responsabilité et selon sa politique de confidentialité (www.facebook.com/privacy/policy). Pour ces traitements, vos droits s'exercent auprès de Meta.",
+          "Suppression : à la fin de la conservation, ou à votre demande, nous supprimons vos réponses de notre tableau de suivi et de notre boîte e-mail, sauf les exceptions décrites plus bas, ainsi que de l'espace Prospects dans la mesure où Meta le permet. POWAMEKKA ne peut ni supprimer ni contrôler les données que Meta conserve pour ses propres besoins, dans ses systèmes ou ses sauvegardes : adressez cette demande directement à Meta.",
           "Vous pouvez faire la même demande sans passer par Meta, sur notre site ou par e-mail.",
         ],
       },
@@ -123,9 +124,10 @@ export const confidentialiteOuverture: LegalDocument = statut({
         blocks: [
           {
             list: [
-              "Demandes de devis et de contact : mesures prises à votre demande avant un contrat (article 6.1.b du RGPD).",
+              "Demandes de devis et de contact, si vous agissez pour vous-même (particulier ou entrepreneur individuel) : mesures prises à votre demande avant un contrat (article 6.1.b du RGPD).",
+              "Demandes de devis et de contact, si vous représentez une entreprise ou un autre organisme : notre intérêt légitime à répondre à cette demande et à échanger avec son interlocuteur (article 6.1.f). Vous pouvez vous y opposer.",
               "Rappel téléphonique : votre consentement, donné par votre demande expresse et que vous pouvez retirer (article 6.1.a).",
-              "Commande, prestation et suivi des paiements : exécution du contrat (article 6.1.b).",
+              "Commande, prestation et suivi des paiements : exécution du contrat conclu avec vous (article 6.1.b) ou, si le contrat est conclu avec l'organisme que vous représentez, notre intérêt légitime à l'exécuter (article 6.1.f).",
               "Factures et pièces comptables : obligation légale (article 6.1.c).",
               "Origine des demandes, sécurité du site et défense de nos droits : intérêt légitime (article 6.1.f).",
             ],
@@ -161,7 +163,8 @@ export const confidentialiteOuverture: LegalDocument = statut({
           'Resend : envoi des e-mails du site (demandes de contact, notifications de commande) ;',
           'Namecheap (Private Email) : boîte contact@powamekka.com, gestion des échanges commerciaux et envoi des e-mails de prospection ;',
           'Meta Platforms Ireland Limited : formulaire instantané et espace Prospects, si vous répondez à une publicité ; WhatsApp, si vous choisissez ce canal ;',
-          'Mollie B.V. ou Stripe : paiement par carte, selon le lien de paiement reçu ;',
+          'Mollie B.V. : paiement par carte ;',
+          "Stripe : solution de paiement prévue, pas encore active. Aucun paiement n'est actuellement traité par Stripe ;",
           'Les établissements bancaires, pour les virements.',
         ],
       },
@@ -173,14 +176,14 @@ export const confidentialiteOuverture: LegalDocument = statut({
     ],
     'Stockage dans le navigateur': [
       blocs(politiqueConfidentialite, 'Stockage dans le navigateur')[0],
-      'Les pages de paiement de Mollie et de Stripe sont régies par leurs propres politiques.',
+      'Les pages de paiement de Mollie sont régies par la politique de Mollie.',
     ],
     'Vos droits': [
       "Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de vos données. Vous pouvez retirer un consentement à tout moment et définir des directives sur le sort de vos données après votre décès. Écrivez à contact@powamekka.com : nous répondons dans un délai d'un mois.",
       'Vous pouvez aussi adresser une réclamation à la CNIL (www.cnil.fr).',
     ],
     Sécurité: [
-      "Les échanges avec le site sont chiffrés (HTTPS). Aucune donnée bancaire ne transite par ce site : les paiements par carte sont traités par Mollie ou Stripe. Sur la page de confirmation de commande, votre adresse e-mail n'est affichée que partiellement.",
+      "Les échanges avec le site sont chiffrés (HTTPS). Aucune donnée bancaire ne transite par ce site : les paiements par carte sont traités par Mollie. Sur la page de confirmation de commande, votre adresse e-mail n'est affichée que partiellement.",
     ],
   }),
 }, DATE_CONFIDENTIALITE);
