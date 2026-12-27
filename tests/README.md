@@ -35,7 +35,7 @@ pour prouver qu'**aucun appel à Stripe ni à un service externe** n'a eu lieu.
 - **Stripe fermé aux nouvelles commandes** : 403, jamais de repli sur Stripe par défaut ;
 - **informations de facturation et acceptation des CGV** (`lib/billing.ts`) : désactivées par défaut (le serveur principal des tests garde le comportement de production et prouve que la requête envoyée à Mollie est inchangée) ; un **second serveur**, démarré par `tests/run.mjs` avec `BILLING_FIELDS_ENABLED=1` et `CGV_ACCEPTANCE_ENABLED=1`, vérifie les refus (SIREN, TVA, adresse, case CGV), les métadonnées Mollie, la limite de taille et la notification interne ;
 - **grille tarifaire 2026** (`lib/pricing.ts`, indicateur `PRICING_2026`) : désactivée par défaut (le serveur principal prouve que les anciens prix, sans HT ni TTC, sont inchangés) ; un **troisième serveur** avec `PRICING_2026=1` vérifie que le montant envoyé à Mollie est le prix HT x 1,20 de la grille (recopiée indépendamment dans le test), l'affichage HT, TVA et TTC, les 16 offres sur devis toujours refusées, Stripe fermé et les données structurées en HT ;
-- **acomptes de la grille 2026** (serveur avec `PRICING_2026=1`) : Site vitrine encaissé à 594,00 € TTC (libellé « acompte 1/2 », métadonnées d'échéance), Landing page à 468,00 € TTC en une fois, notification interne (sujet, total, solde, rappel de facturation) et page de confirmation de l'acompte ; échéanciers affichés (3 échéances pour MVP et SaaS, paiement intégral à l'acceptation pour les 13 prestations sur devis) ; page de confirmation inchangée quand la grille est désactivée ;
+- **acomptes de la grille 2026** (serveur avec `PRICING_2026=1`) : Site vitrine encaissé à 594,00 € TTC (libellé « acompte 1/2 », métadonnées d'échéance), Landing page à 156,00 € TTC (« acompte 1/3 »), notification interne (sujet, total, solde, rappel de facturation) et page de confirmation de l'acompte ; échéanciers affichés (3 échéances pour MVP et SaaS, paiement intégral à l'acceptation pour les 13 prestations sur devis) ; page de confirmation inchangée quand la grille est désactivée ;
 - **commande en ligne fermée par défaut** (`ONLINE_ORDERS_OPEN`) : un quatrième serveur de test, aux valeurs de production par défaut, vérifie que les 25 offres sont refusées (403, Mollie comme Stripe, aucun appel), que la page Offres propose « Demander un devis » partout sans prix obsolète, et que la FAQ décrit le parcours par devis. Les trois autres serveurs ouvrent la commande en ligne (`ONLINE_ORDERS_OPEN=1`) pour tester le parcours de commande ;
 - page `/merci` (e-mail masqué), pages principales, en-têtes de sécurité.
 
@@ -53,6 +53,12 @@ voulu : ils signalent que ces protections manquent.
   être répercutée ici.
 - Le verrouillage couvre `fetch`, `node:http` et `node:https`. Il ne couvre pas un module qui
   ouvrirait directement une socket (`node:net`), ce que le code actuel ne fait pas.
+
+## Verrou de production
+
+Le build de test sert les projets de textes de l'ouverture aux particuliers. `tests/verrou-production.mjs` vérifie, sur un
+build construit avec `VERCEL_ENV=production`, que les textes en vigueur restent servis et que la page de campagne répond 404
+tant que `lib/publication.ts` n'est pas complété. Commandes en tête du fichier.
 
 ## Test Mollie en mode test (optionnel)
 
