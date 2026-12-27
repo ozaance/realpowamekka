@@ -1,7 +1,7 @@
 import LegalPage from '@/components/LegalPage';
 import { getPolitiqueConfidentialite, politiqueConfidentialite } from '@/lib/legal';
 import { confidentialiteOuverture } from '@/lib/legal-ouverture';
-import { creationSiteOpen } from '@/lib/publication';
+import { DATE_CONFIDENTIALITE } from '@/lib/publication';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -18,5 +18,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <LegalPage doc={creationSiteOpen() ? confidentialiteOuverture : getPolitiqueConfidentialite()} />;
+  return <LegalPage doc={DATE_CONFIDENTIALITE ? confidentialiteOuverture : getPolitiqueConfidentialite()} />;
 }
