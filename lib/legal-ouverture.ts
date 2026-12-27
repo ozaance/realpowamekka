@@ -1,19 +1,20 @@
 /**
  * Textes de l'ouverture aux particuliers : CGV professionnelles 1.1, mentions légales et confidentialité.
  *
- * PROJET À FAIRE VALIDER. Affiché en production seulement quand `creationSiteOpen()` est vrai (lib/publication.ts) ;
+ * Confidentialité : publiée dès que `DATE_CONFIDENTIALITE` est renseignée (lib/publication.ts), indépendamment du reste.
+ * CGV et mentions légales : PROJET À FAIRE VALIDER, affiché en production seulement quand `creationSiteOpen()` est vrai ;
  * d'ici là, le site sert les versions en vigueur de lib/legal.ts. Texte brut, sans balises.
  */
 import { conditionsGenerales, mentionsLegales, politiqueConfidentialite, type LegalBlock, type LegalDocument, type LegalSection } from './legal';
 import { HOSTING, formatEuros, toTTC } from './pricing';
 import { LANDING_ECHEANCES } from './echeances';
-import { CONTRATS_PARTICULIERS, DATE_PUBLICATION } from './publication';
+import { CONTRATS_PARTICULIERS, DATE_CONFIDENTIALITE, DATE_PUBLICATION } from './publication';
 
 const DATE = DATE_PUBLICATION ?? 'Projet, non publié';
 
-/** Tant que `DATE_PUBLICATION` est vide, chaque texte s'annonce en tête comme un projet sans valeur contractuelle. */
-function statut(doc: LegalDocument): LegalDocument {
-  if (DATE_PUBLICATION) return doc;
+/** Tant que sa date est vide, chaque texte s'annonce en tête comme un projet sans valeur contractuelle. */
+function statut(doc: LegalDocument, date: string | null = DATE_PUBLICATION): LegalDocument {
+  if (date) return doc;
   return {
     ...doc,
     kicker: 'Projet non applicable',
@@ -72,7 +73,7 @@ const PROSPECTS_12_MOIS =
 
 export const confidentialiteOuverture: LegalDocument = statut({
   ...politiqueConfidentialite,
-  updated: DATE,
+  updated: DATE_CONFIDENTIALITE ?? 'Projet, non publié',
   sections: remplace(politiqueConfidentialite, {
     'Responsable du traitement': [
       blocs(politiqueConfidentialite, 'Responsable du traitement')[0],
@@ -81,15 +82,15 @@ export const confidentialiteOuverture: LegalDocument = statut({
     'Données collectées, finalités et durées': [
       {
         list: [
-          `Demande de devis sur le site : profil (particulier ou professionnel), type de projet, nom, e-mail, téléphone et message si vous les renseignez, demande de rappel téléphonique, et campagne publicitaire d'origine indiquée dans l'adresse de la page (paramètres UTM). Finalité : répondre à votre demande, établir un devis et savoir quelles campagnes amènent des demandes. Conservation : ${PROSPECTS_12_MOIS}.`,
+          `Demande de devis, sur le site, par e-mail ou depuis un formulaire Facebook ou Instagram : selon le formulaire utilisé, nom et prénom, e-mail, téléphone, profil (particulier ou professionnel), type de projet, budget et délai souhaités, message, demande de rappel téléphonique et publicité d'origine (paramètres UTM dans l'adresse de la page). Finalité : répondre à votre demande, établir un devis et savoir quelles campagnes amènent des demandes. Conservation : ${PROSPECTS_12_MOIS}.`,
           `Formulaire de contact : nom, e-mail, message et service consulté, pour répondre à votre demande. Conservation : ${PROSPECTS_12_MOIS}.`,
           `Échange sur WhatsApp : ce que vous choisissez d'écrire, pour échanger avec vous. Conservation : ${PROSPECTS_12_MOIS}.`,
-          "Commande et prestation : nom, coordonnées, entreprise le cas échéant, devis, échanges et contenus transmis, pour exécuter le contrat. Conservation : 3 ans après la fin de la relation commerciale, hors pièces comptables.",
+          "Commande et prestation : nom, coordonnées, entreprise et informations de facturation le cas échéant, devis, échanges et contenus transmis, pour exécuter le contrat. Conservation : 3 ans après la fin de la relation commerciale, hors pièces comptables.",
           "Paiements et facturation : échéances, règlements, factures et relances, pour suivre les paiements et respecter nos obligations comptables. Conservation : 10 ans pour les pièces comptables.",
           "Sécurité du site : adresse IP et données techniques de connexion, pour prévenir les abus. La limitation de débit garde l'adresse IP quelques minutes, en mémoire. Les journaux de l'hébergeur suivent sa propre politique.",
         ],
       },
-      "Le nom et l'e-mail sont nécessaires pour vous répondre. Les champs signalés comme facultatifs le sont réellement.",
+      "Votre nom et votre e-mail sont nécessaires pour vous répondre, votre téléphone l'est aussi si vous demandez à être rappelé. Sans ces informations, nous ne pouvons pas traiter votre demande. Les champs signalés comme facultatifs le sont réellement.",
       "POWAMEKKA ne vend pas vos données et ne les transmet pas à des tiers pour leur propre publicité.",
     ],
     'Prospection commerciale auprès des professionnels': [
@@ -99,14 +100,16 @@ export const confidentialiteOuverture: LegalDocument = statut({
           "Nos publicités peuvent ouvrir un formulaire affiché directement dans Facebook ou Instagram. Rien ne nous est transmis avant que vous l'envoyiez.",
           {
             list: [
-              "Données : nom, e-mail, téléphone, vos réponses sur votre projet et sur votre souhait d'être rappelé, date de la demande et publicité d'origine.",
-              "Finalité : répondre à votre demande et établir un devis gratuit, sans engagement.",
-              "Où elles arrivent : l'espace Prospects (Leads Center) de notre page Meta, notre tableau de suivi privé, puis notre boîte contact@powamekka.com pour les échanges.",
+              "Données : nom et prénom, e-mail, téléphone, profil (particulier ou professionnel), type de projet, budget et délai souhaités, souhait d'être rappelé, date de la demande et publicité d'origine.",
+              "Finalité : répondre à votre demande et établir un devis gratuit, sans engagement. Ces réponses ne servent pas à vous envoyer d'autres publicités.",
+              "Où elles arrivent : l'espace Prospects (Leads Center) de notre page Meta, le tableau de suivi interne de POWAMEKKA, puis notre boîte contact@powamekka.com pour les échanges.",
               "Accès : le responsable de POWAMEKKA et, le cas échéant, les personnes qu'il autorise expressément.",
               `Conservation : ${PROSPECTS_12_MOIS}.`,
             ],
           },
-          "Meta Platforms Ireland Limited fournit ce formulaire et traite aussi des données selon sa propre politique de confidentialité. Vous pouvez faire la même demande sans passer par Meta, sur notre site ou par e-mail.",
+          "Rôle de chacun : POWAMEKKA est responsable de l'utilisation qu'elle fait de vos réponses. Meta Platforms Ireland Limited fournit le formulaire et l'espace Prospects, et traite aussi des données pour ses propres besoins, sous sa responsabilité et selon sa politique de confidentialité (www.facebook.com/privacy/policy). Pour ces traitements, vos droits s'exercent auprès de Meta.",
+          "Suppression : à la fin de la conservation, ou à votre demande, nous supprimons vos réponses de notre tableau de suivi et de notre boîte e-mail, sauf les exceptions décrites plus bas, ainsi que de l'espace Prospects dans la mesure où Meta le permet. POWAMEKKA ne peut ni supprimer ni contrôler les données que Meta conserve pour ses propres besoins, dans ses systèmes ou ses sauvegardes : adressez cette demande directement à Meta.",
+          "Vous pouvez faire la même demande sans passer par Meta, sur notre site ou par e-mail.",
         ],
       },
       {
@@ -121,9 +124,10 @@ export const confidentialiteOuverture: LegalDocument = statut({
         blocks: [
           {
             list: [
-              "Demandes de devis et de contact : mesures prises à votre demande avant un contrat (article 6.1.b du RGPD).",
-              "Rappel téléphonique : votre demande expresse, que vous pouvez retirer.",
-              "Commande, prestation et suivi des paiements : exécution du contrat (article 6.1.b).",
+              "Demandes de devis et de contact, si vous agissez pour vous-même (particulier ou entrepreneur individuel) : mesures prises à votre demande avant un contrat (article 6.1.b du RGPD).",
+              "Demandes de devis et de contact, si vous représentez une entreprise ou un autre organisme : notre intérêt légitime à répondre à cette demande et à échanger avec son interlocuteur (article 6.1.f). Vous pouvez vous y opposer.",
+              "Rappel téléphonique : votre consentement, donné par votre demande expresse et que vous pouvez retirer (article 6.1.a).",
+              "Commande, prestation et suivi des paiements : exécution du contrat conclu avec vous (article 6.1.b) ou, si le contrat est conclu avec l'organisme que vous représentez, notre intérêt légitime à l'exécuter (article 6.1.f).",
               "Factures et pièces comptables : obligation légale (article 6.1.c).",
               "Origine des demandes, sécurité du site et défense de nos droits : intérêt légitime (article 6.1.f).",
             ],
@@ -159,24 +163,30 @@ export const confidentialiteOuverture: LegalDocument = statut({
           'Resend : envoi des e-mails du site (demandes de contact, notifications de commande) ;',
           'Namecheap (Private Email) : boîte contact@powamekka.com, gestion des échanges commerciaux et envoi des e-mails de prospection ;',
           'Meta Platforms Ireland Limited : formulaire instantané et espace Prospects, si vous répondez à une publicité ; WhatsApp, si vous choisissez ce canal ;',
-          'Mollie B.V. ou Stripe : paiement par carte, selon le lien de paiement reçu ;',
+          'Mollie B.V. : paiement par carte ;',
+          "Stripe : solution de paiement prévue, pas encore active. Aucun paiement n'est actuellement traité par Stripe ;",
           'Les établissements bancaires, pour les virements.',
         ],
       },
     ],
+    "Transferts hors de l'Union européenne": [
+      ...blocs(politiqueConfidentialite, "Transferts hors de l'Union européenne"),
+      "Meta Platforms Ireland Limited est établie en Irlande et peut transférer des données à Meta Platforms, Inc., aux États-Unis. Meta déclare s'appuyer sur le cadre de protection des données UE-États-Unis.",
+      "Vous pouvez obtenir des précisions sur ces garanties en écrivant à contact@powamekka.com.",
+    ],
     'Stockage dans le navigateur': [
       blocs(politiqueConfidentialite, 'Stockage dans le navigateur')[0],
-      'Les pages de paiement de Mollie et de Stripe sont régies par leurs propres politiques.',
+      'Les pages de paiement de Mollie sont régies par la politique de Mollie.',
     ],
     'Vos droits': [
       "Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de vos données. Vous pouvez retirer un consentement à tout moment et définir des directives sur le sort de vos données après votre décès. Écrivez à contact@powamekka.com : nous répondons dans un délai d'un mois.",
       'Vous pouvez aussi adresser une réclamation à la CNIL (www.cnil.fr).',
     ],
     Sécurité: [
-      "Les échanges avec le site sont chiffrés (HTTPS). Aucune donnée bancaire ne transite par ce site : les paiements par carte sont traités par Mollie ou Stripe. Sur la page de confirmation de commande, votre adresse e-mail n'est affichée que partiellement.",
+      "Les échanges avec le site sont chiffrés (HTTPS). Aucune donnée bancaire ne transite par ce site : les paiements par carte sont traités par Mollie. Sur la page de confirmation de commande, votre adresse e-mail n'est affichée que partiellement.",
     ],
   }),
-});
+}, DATE_CONFIDENTIALITE);
 
 /* ------------------------------------------------------------------ */
 /* CGV professionnelles, version 1.1                                   */

@@ -1,7 +1,9 @@
 /**
- * Verrous de l'ouverture aux particuliers, en deux niveaux.
+ * Verrous de publication. La politique de confidentialité a le sien ; l'ouverture aux particuliers en a deux.
  *
- * 1. Demandes de devis (page de campagne, CGV professionnelles 1.1, mentions légales, confidentialité, prix de départ) :
+ * 0. Politique de confidentialité : `DATE_CONFIDENTIALITE` seule. Elle ne dépend ni de la page de campagne, ni des CGV,
+ *    ni d'une variable d'environnement. À `null`, le site sert la version précédente (lib/legal.ts).
+ * 1. Demandes de devis (page de campagne, CGV professionnelles 1.1, mentions légales, prix de départ) :
  *    en production, il faut À LA FOIS `CREATION_SITE_OPEN=1` et une `DATE_PUBLICATION`, fixée avec l'accord du
  *    responsable. Tout change ensemble, jamais une partie seule. La campagne ne recueille que des demandes de devis
  *    gratuites et sans engagement.
@@ -13,7 +15,10 @@
  */
 import type { LegalDocument } from './legal';
 
-/** Date d'entrée en vigueur des nouveaux textes, par exemple « 15 janvier 2027 ». */
+/** Date de mise à jour de la politique de confidentialité. La renseigner la publie à la prochaine mise en production. */
+export const DATE_CONFIDENTIALITE: string | null = '27 décembre 2026' as string | null;
+
+/** Date d'entrée en vigueur des nouveaux textes, hors confidentialité, par exemple « 15 janvier 2027 ». */
 export const DATE_PUBLICATION: string | null = null as string | null;
 
 export type ContratsParticuliers = {
