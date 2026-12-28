@@ -96,6 +96,10 @@ puis met ce fichier à jour. Abdoulaye peut réordonner, ajouter ou supprimer li
       en ligne de la PR #57 et au moins 10 impressions sur les requêtes locales, revoir title et
       description ; envisager une section sur les usages de l'IA propres aux entreprises de
       services (le BTP est déjà bien couvert).
+      **2026-12-28** : « agence ia rouen » à 6 impressions, position 42,3 ; section « entreprises de
+      services » ajoutée (fait). Prochaines pistes : même seuil pour title et description (PR #57 en
+      ligne et au moins 10 impressions locales) ; ensuite, relire la page entière pour éviter
+      qu'elle s'allonge sans fin (fusionner plutôt qu'ajouter).
 - [x] ~~**Erreur 500 sur tout article de blog inexistant**~~ Corrigé le 2026-12-14 :
       `dynamicParams = false` sur `app/blog/[slug]/page.tsx`, test d'intégration ajouté.
 - [ ] **Erreur 500 sur `/offres%5C` en production** (barre oblique inverse finale, 2 occurrences
@@ -106,6 +110,13 @@ puis met ce fichier à jour. Abdoulaye peut réordonner, ajouter ou supprimer li
 - [x] ~~**Export Search Console non exécuté la semaine du 2026-12-14**~~ Fausse alerte, vérifiée le
       2026-12-21 : l'export a tourné le 2026-12-14 à 09:20 UTC, après le cycle. Celui du 2026-12-21
       est bien présent.
+- [ ] **Métadonnées de `/creation-site-internet` visibles dans sa réponse 404** (constaté le
+      2026-12-28) : tant que la page est fermée, la 404 embarque encore, dans les données React, le
+      title et la description de la page de campagne (prix de départ, mention des particuliers).
+      Pas dans le `<head>` ni le texte affiché, page `noindex` et hors sitemap : impact SEO faible.
+      Correctif possible : passer en `generateMetadata` qui renvoie des métadonnées neutres quand
+      `creationSiteOpen()` est faux. Touche à la publication des prix : décision du responsable,
+      PR séparée, hors cycle SEO.
 - [ ] **Demander l'indexation de `/agence-ia-rouen`** dans Search Console (inspection d'URL) après
       la mise en production : action humaine.
 - [ ] **Vercel Web Analytics toujours inactif** (404 au connecteur le 2026-11-27 et le

@@ -27,6 +27,67 @@ Format d'une entrée :
 
 ---
 
+## 2026-12-28 : « agence ia rouen » à 6 impressions (position 42), section « entreprises de services »
+
+Cycle ajouté sur la branche `seo/2026-11-30` (PR #57 toujours ouverte, sans conflit avec `main`,
+seule branche SEO en attente), conformément à l'étape 1 du SKILL : pas de nouvelle PR. `main`
+(PR #59 et #60) a été fusionnée dans la branche, sans conflit, pour que la Preview et les tests
+reflètent l'état actuel du site.
+
+**Chiffres (28 j, Search Console, période 2026-11-27 → 2026-12-25, export `seo-data` du 2026-12-28)**
+- Clics : 3, tous sur l'accueil (1 attribué à « powamekka »), comme aux deux périodes précédentes.
+  Impressions : 47 sur tout le site, contre 54.
+- **« agence ia rouen » : 6 impressions, position moyenne 42,3** (contre 4 en position 44,75, puis
+  1 en position 64). `/agence-ia-rouen` : 8 impressions, position moyenne 36,25. Toujours rien sur
+  « ia rouen ». Les enrichissements de la PR #57 ne sont toujours pas en ligne.
+- `/blog/combien-coute-automatisation-pme` : 5 impressions, position 9,8 (mêmes deux requêtes, une
+  impression chacune). Pas assez pour retoucher le title.
+- Seuil fixé au 2026-12-21 (10 impressions sur les requêtes locales) pas atteint : title et
+  description de `/agence-ia-rouen` non modifiés.
+- Vercel Web Analytics : toujours 404 « Web Analytics not found » sur le projet `realpowamekka`.
+
+**Erreurs 404 et 5xx**
+- Vercel (`get_runtime_errors`, 7 jours) : un seul groupe, 4 occurrences le 2026-12-21 à 05:09 UTC
+  (`ENOENT` sur `article-introuvable-sonde.md`), c'est-à-dire la sonde du cycle précédent. Aucune
+  erreur provoquée par un vrai visiteur. Pas de nouvelle sonde sur le blog cette semaine : le
+  correctif (`dynamicParams = false`) n'est toujours pas en ligne.
+- Production sondée via le connecteur Vercel : `sitemap.xml` (18 URL), `robots.txt`,
+  `/agence-ia-rouen` et un article répondent 200. `/creation-site-internet` répond 404 comme prévu
+  (page verrouillée).
+- **Trouvé en sondant** : la réponse 404 de `/creation-site-internet` contient encore, dans les
+  données React de la page (pas dans le `<head>` ni dans le texte affiché), le titre et la
+  description de la page de campagne, avec le prix de départ et la mention des particuliers. La
+  page reste `noindex` et absente du sitemap ; impact SEO faible, mais le contenu verrouillé n'est
+  pas totalement caché. Non corrigé : touche à la publication des prix, hors périmètre SEO
+  (voir backlog, décision du responsable).
+
+**Actions**
+- `/agence-ia-rouen` : nouvelle section « L'IA dans une entreprise de services : par où elle aide en
+  premier » (comptes rendus de réunion, propositions commerciales, pièces à réunir pour un nouveau
+  client, questions récurrentes), avec ce qui reste hors automatisation et un lien vers
+  `/services/systemes`. Piste du backlog du 2026-12-21 : le BTP était déjà couvert, pas les
+  services, pourtant cœur de cible. Aucun cas client, aucun chiffre, aucune promesse de résultat.
+- Test d'intégration ajouté. `npx tsc --noEmit` et `npm run build` passent ;
+  `npm run test:integration` : 214 réussis, 0 échec. Rendu mobile (375 px) vérifié en local : un
+  seul `h1`, pas de défilement horizontal.
+- Pas d'article ce cycle : la PR #57 contient déjà un article non publié (relance des devis), même
+  raison qu'aux trois cycles précédents.
+
+**Hypothèse testée**
+- Couvrir les entreprises de services en plus du BTP élargit les requêtes sur lesquelles la page
+  peut apparaître (« ia rouen » reste à zéro) → à réévaluer le 2027-01-25, avec les hypothèses
+  précédentes, une fois la PR #57 en ligne.
+
+**À faire côté responsable (humain)** : valider la Preview (nouvelle section sur
+`/agence-ia-rouen`) puis décider de la fusion de la PR #57 (cinq cycles en attente, correctif de
+l'erreur 500 du blog compris) ; décider s'il faut masquer les métadonnées de
+`/creation-site-internet` tant qu'elle est fermée ; activer Web Analytics dans le tableau de bord
+Vercel.
+
+**PR** : #57 (commit ajouté)
+
+---
+
 ## 2026-12-21 : « agence ia rouen » passe de la position 64 à 45, nouvelle section et deux liens
 
 Cycle ajouté sur la branche `seo/2026-11-30` (PR #57 toujours ouverte, sans conflit avec `main`,

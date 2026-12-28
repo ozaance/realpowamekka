@@ -133,6 +133,27 @@ const questionsChoix = [
   },
 ];
 
+// Usages propres aux entreprises de services (le BTP est déjà couvert plus
+// haut et dans l'article dédié). Aucun cas client, aucun chiffre.
+const usagesServices = [
+  {
+    title: 'Comptes rendus de réunion',
+    desc: "À partir de vos notes ou de l'enregistrement d'une visioconférence, avec l'accord des participants, l'IA prépare un compte rendu : décisions prises, actions à mener, qui s'en charge. La personne qui a animé la réunion relit avant l'envoi.",
+  },
+  {
+    title: 'Propositions commerciales',
+    desc: "Un premier jet de proposition est assemblé à partir de vos modèles, de vos offres et des échanges avec le prospect. Vous gardez la main sur le prix, le périmètre et le ton.",
+  },
+  {
+    title: 'Pièces à réunir pour un nouveau client',
+    desc: "Liste des documents à demander, relance des pièces manquantes, rangement dans le bon dossier : le démarrage d'un dossier client suit une logique stable, qui s'automatise bien.",
+  },
+  {
+    title: 'Questions récurrentes des clients',
+    desc: "Une base de réponses que vous avez validées sert à préparer les réponses aux questions qui reviennent : délais, documents attendus, étapes d'un dossier. Les demandes qui engagent votre conseil vous sont transmises.",
+  },
+];
+
 const faq = [
   {
     question: 'Faut-il être installé à Rouen pour travailler avec Powamekka ?',
@@ -357,6 +378,36 @@ export default function AgenceIARouenPage() {
                 tâches par lesquelles commencer. Si vos outils ne se parlent pas, le{' '}
                 <Link href="/blog/systeme-digital-pme-guide-2026" style={link}>guide du système digital pour PME</Link>{' '}
                 explique comment les relier.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ENTREPRISES DE SERVICES */}
+        <section style={section}>
+          <div className="wrap split split-16" style={{ display: 'grid', gap: 'clamp(30px,6vw,80px)', alignItems: 'start' }}>
+            <p style={mono}>Entreprises de services</p>
+            <div>
+              <h2 style={h2Style}>L&apos;IA dans une entreprise de services : par où elle aide en premier.</h2>
+              <p style={{ ...body, marginBottom: 32 }}>
+                Dans un cabinet, une agence ou une société de services, le temps part moins dans les devis que dans
+                ce qui entoure chaque dossier : préparer, résumer, relancer, répondre. Ces tâches sont de bons premiers
+                candidats, parce qu&apos;elles reviennent souvent et suivent une logique que vous pouvez décrire.
+              </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(22px,2.4vw,30px)' }}>
+                {usagesServices.map((u) => (
+                  <div key={u.title} style={{ borderTop: '1px solid var(--line)', paddingTop: 18 }}>
+                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(19px,1.8vw,24px)', fontWeight: 400, color: 'var(--ink)', lineHeight: 1.25, marginBottom: 10 }}>{u.title}</h3>
+                    <p style={body}>{u.desc}</p>
+                  </div>
+                ))}
+              </div>
+              <p style={{ ...body, marginTop: 32 }}>
+                Ce qui reste hors du champ de l&apos;automatisation : le conseil que vous apportez, tout ce qui vous
+                engage vis-à-vis d&apos;un client, et les données confidentielles tant que leur traitement n&apos;est
+                pas cadré. Quand ces tâches passent par plusieurs outils qui ne se parlent pas, la première étape est
+                souvent de <Link href="/services/systemes" style={link}>les relier</Link> avant d&apos;y ajouter de
+                l&apos;IA.
               </p>
             </div>
           </div>
