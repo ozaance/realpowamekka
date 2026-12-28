@@ -2,6 +2,15 @@
 
 > Statuts au 25 novembre 2026, à partir de `main` (`7621d49`, déployé en production), complétés par la section « Mise à jour du 26 novembre 2026 » ci-dessous. Ils peuvent être périmés : vérifier l'état réel avant de s'y fier. Ce document ne vaut pas validation d'une modification du site ni des paiements. Il remplace la première version du 23 novembre, devenue en partie obsolète.
 
+## Mise à jour du 27 décembre 2026
+
+Cette section prévaut sur celle du 26 novembre.
+
+- 📌 **Ouverture aux particuliers** : Landing page, Site vitrine et, sur devis, refonte, boutique en ligne, réservation et développement web sur mesure. En vigueur seulement après validation des CGV particuliers et mise à jour des pages légales.
+- ⏳ **Page `/creation-site-internet`** : direction artistique validée, fermée en production. Pixel Meta désactivé, commande en ligne fermée.
+- ⏳ **Textes de l'ouverture prêts et verrouillés** (`lib/legal-ouverture.ts`) : CGV professionnelles 1.1, mentions légales, confidentialité avec formulaire instantané Meta. Paiement du site d'une page en 3 fois sans frais. Reste avant tout contrat avec un particulier : adhésion au médiateur, encadré officiel de garantie, validation des CGV particuliers.
+- 📌 **Deux abonnements remplacent celui à 149 € HT** : Hébergement essentiel (19,90 € TTC par mois) et Maintenance et accompagnement (99 € TTC par mois), dans `lib/pricing.ts`. À faire avant de les vendre : publier la version suivante des CGV (la 1.0 cite l'ancien tarif), passer à une formule d'hébergement commerciale (Vercel Pro envisagé, accord de Vercel pour des sites de clients à obtenir), activer la surveillance et les sauvegardes hebdomadaires.
+
 ## Mise à jour du 26 novembre 2026
 
 Cette section prévaut sur les tableaux ci-dessous, rédigés le 25 novembre.
@@ -12,7 +21,7 @@ Cette section prévaut sur les tableaux ci-dessous, rédigés le 25 novembre.
 - 🧪 (CI) **Collecte des informations de facturation et case CGV préparées, désactivées** (PR #47, indicateurs `BILLING_FIELDS_ENABLED` et `CGV_ACCEPTANCE_ENABLED`). La politique de confidentialité se met à jour toute seule quand la collecte est activée.
 - ✅ (prod) Mise à jour de sécurité Next.js 16.4.6 et de Tailwind (PR #39, #40) : `npm audit` à 0 vulnérabilité.
 - ✅ (prod) Contenu : témoignage et chiffres non justifiés retirés (PR #43, #44), localisation « Rouen » retirée, page 404, image de partage (PR #51), numéro WhatsApp (PR #45).
-- ⏳ **Restent à décider ou à faire avant d'ouvrir la vente en ligne** : choix de l'outil de facturation, vérification de l'activité déclarée (l'attestation INPI ne mentionne que le commerce de véhicules), test Mollie en mode test, relecture juridique des CGV, activation des indicateurs dans cet ordre : `PRICING_2026`, `BILLING_FIELDS_ENABLED`, `CGV_ACCEPTANCE_ENABLED`, `ONLINE_ORDERS_OPEN`.
+- ⏳ **Restent à décider ou à faire avant d'ouvrir la vente en ligne** : choix de l'outil de facturation, test Mollie en mode test, relecture juridique des CGV, activation des indicateurs dans cet ordre : `PRICING_2026`, `BILLING_FIELDS_ENABLED`, `CGV_ACCEPTANCE_ENABLED`, `ONLINE_ORDERS_OPEN`.
 - Les soldes payés par lien Mollie n'envoient pas de notification interne : suivi manuel (procédure privée).
 
 ## Légende
@@ -34,7 +43,7 @@ Dans `CLAUDE.md`, « réalisé et vérifié » désigne les marques ✅, 🧪 et
 
 | Décision | État | Précision |
 |---|---|---|
-| Clientèle exclusivement professionnelle (B2B), entreprises françaises au lancement | 📌 | Pas encore reflétée dans tous les textes publics. |
+| Clientèle professionnelle, ouverte aux particuliers pour la Landing page, le Site vitrine et, sur devis, la refonte, la boutique en ligne, la réservation et le développement web sur mesure (décision du 27 décembre) | 📌 | Pas encore en vigueur : les pages publiées disent toujours « exclusivement professionnels ». |
 | Mollie est le moyen de paiement actif | 🧪 (CI), ✅ (prod, voie seule) | En production, la voie Mollie répond (erreur de validation sur un client invalide, aucun paiement créé). La création du paiement et les montants sont vérifiés **uniquement par la CI**, avec Mollie simulé. **Aucun paiement réel Mollie n'a été testé.** |
 | Stripe fermé aux nouvelles commandes | ✅ (prod), 🧪 (CI) | Refus côté serveur constaté en production (PR #35), également couvert par la CI. Masqué dans l'interface (PR #18). Code, webhook et confirmation des anciennes commandes conservés. |
 | Prototype MVP, SaaS Standard, SaaS Premium : sur devis uniquement | ✅ (prod), 🧪 (CI) | Commande en ligne refusée par le serveur et bouton « Demander un devis » constatés en production (PR #36), également couverts par la CI. |
@@ -43,8 +52,8 @@ Dans `CLAUDE.md`, « réalisé et vérifié » désigne les marques ✅, 🧪 et
 | Délais affichés : « Délai confirmé après cadrage » | ✅ (prod) | PR #33. Texte constaté en production sur les cinq cartes d'offres de la page Offres ; anciens délais (« Livrée en 24h », « Livré en 5 jours », « Cadrage sous 48h ») absents. |
 | Grille tarifaire 2026 (5 offres, 20 prestations à la carte, abonnement d'hébergement) | ⏳ | Préparée dans la PR #32 (`lib/pricing.ts`, pas encore sur `main`), **non publiée et non branchée** : le site affiche et Mollie encaisse les prix actuels de `lib/offers.ts`. |
 | Prix principal en HT, TTC en dessous, TVA 20 % | 📌 | Prévu pour la bascule de la grille. Aujourd'hui, la page Offres n'affiche aucune mention HT ou TTC (constaté en production). |
-| Hébergement 12 mois inclus (Landing page, Site vitrine), puis abonnement sur acceptation écrite préalable, sans reconduction automatique | 📌 | Aucun mécanisme d'abonnement n'existe ; conditions détaillées en cours de validation. |
-| Maintenance ponctuelle distincte de l'abonnement d'hébergement | ⏳ | Distinction préparée dans la PR #32 ; non publiée. |
+| Hébergement 12 mois inclus (Landing page, Site vitrine), puis l'un des deux abonnements sur acceptation écrite préalable, sans engagement annuel | 📌 | Aucun mécanisme d'abonnement n'existe ; conditions détaillées en cours de validation. |
+| Intervention technique ponctuelle, sur devis (remplace la maintenance à 229 € HT) | ⏳ | Prête dans le code ; les CGV publiées (article 12) citent encore « maintenance de site (1 mois) ». |
 | Facturation : dénomination, SIREN et adresse de facturation obligatoires ; TVA intracommunautaire facultative ; aucun système de facturation maison | 📌 | Rien n'est collecté ni transmis aujourd'hui ; outil externe à choisir. |
 | Conditions générales de vente publiées **avant** la bascule des tarifs | ⏳ | Rédaction en validation ; rien n'est publié. |
 | Mentions légales et politique de confidentialité | ⏳ | Brouillons conservés hors du dépôt public ; informations d'identification de l'éditeur à fournir. Aucune page légale n'est en ligne (constaté en production : `/mentions-legales`, `/cgv`, `/confidentialite` répondent 404). |

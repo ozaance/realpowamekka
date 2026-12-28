@@ -10,7 +10,7 @@ Ce document décrit le fonctionnement du dépôt au 26 novembre 2026. Il peut de
 - Stack vérifiée dans le dépôt : Next.js 16.4.6 (App Router), React 19.2.4, TypeScript 5.9, Tailwind CSS 4, Framer Motion 12, Resend, Stripe (SDK 22) et Mollie (appelé directement par son API HTTP, sans SDK).
 - Paiement : Mollie est le seul moyen actif. Stripe est fermé aux nouvelles commandes ; son code et son webhook sont conservés.
 - Positionnement : agence de conseil IA et de systèmes digitaux. Priorité commerciale : BTP et entreprises de services, sans exclure les autres entreprises.
-- **Clientèle exclusivement professionnelle (B2B), entreprises françaises au lancement** : décision validée, pas encore reflétée dans tous les textes publics (voir `ROADMAP.md`).
+- **Clientèle** : professionnelle, avec ouverture aux particuliers décidée le 27 décembre 2026 pour la Landing page, le Site vitrine et, sur devis, la refonte, la boutique en ligne, la réservation et le développement web sur mesure. Pas encore en vigueur : elle attend la validation juridique (voir `CLAUDE.md`).
 - Promesse de marque à préserver : « Building the future of business ».
 
 ## Rôles

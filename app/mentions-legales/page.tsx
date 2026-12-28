@@ -1,5 +1,7 @@
 import LegalPage from '@/components/LegalPage';
 import { mentionsLegales } from '@/lib/legal';
+import { mentionsLegalesOuverture } from '@/lib/legal-ouverture';
+import { creationSiteOpen } from '@/lib/publication';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -16,5 +18,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <LegalPage doc={mentionsLegales} />;
+  return <LegalPage doc={creationSiteOpen() ? mentionsLegalesOuverture : mentionsLegales} />;
 }

@@ -17,7 +17,7 @@ export type PaidOrder = {
   cgv?: string;
   /** Grille 2026 : le montant est TTC ; `plan` décrit une commande payée en plusieurs échéances. */
   ttc?: boolean;
-  plan?: { echeance: string; total: string; remaining: string };
+  plan?: { echeance: string; total: string; remaining: string; due: string };
 };
 
 /**
@@ -49,13 +49,13 @@ export async function notifyOrder(order: PaidOrder) {
   if (order.plan) {
     rows.push(['Échéance', `${order.plan.echeance} (acompte)`]);
     rows.push(['Total de la commande', `${order.plan.total} TTC`]);
-    rows.push(['Solde à facturer', `${order.plan.remaining} TTC, avant la livraison`]);
+    rows.push(['Solde à facturer', `${order.plan.remaining} TTC, ${order.plan.due}`]);
   }
   if (order.ttc) {
     rows.push([
       'À faire',
       order.plan
-        ? "Émettre la facture d'acompte, puis envoyer la facture et le lien de paiement du solde avant la livraison."
+        ? "Émettre la facture d'acompte, puis la facture du solde (une seule, même réglée en deux fois) et le lien de paiement de chaque échéance."
         : 'Émettre la facture (TVA 20 %).',
     ]);
   }

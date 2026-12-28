@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { CONTRATS_PARTICULIERS, creationSiteOpen } from '@/lib/publication';
 
 const services = [
   { label: 'Systèmes Digitaux', href: '/services/systemes' },
@@ -41,7 +42,8 @@ export default function Footer() {
       <div className="foot-bottom">
         <span>© 2026 POWAMEKKA</span>
         <Link href="/mentions-legales">Mentions légales</Link>
-        <Link href="/cgv">Conditions de vente</Link>
+        <Link href="/cgv">{CONTRATS_PARTICULIERS && creationSiteOpen() ? 'Conditions professionnels' : 'Conditions de vente'}</Link>
+        {CONTRATS_PARTICULIERS && creationSiteOpen() && <Link href="/cgv-particuliers">Conditions particuliers</Link>}
         <Link href="/confidentialite">Confidentialité</Link>
         <span>Moins de complexité. Plus d&apos;impact.</span>
         <a href="mailto:contact@powamekka.com">contact@powamekka.com</a>

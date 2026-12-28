@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { fromMollieAmount, getPayment } from '@/lib/mollie';
-import { formatPrice } from '@/lib/offers';
+import { formatPrice, resteDu } from '@/lib/offers';
 import { notifyOrder } from '@/lib/notify-order';
 import { describeEmailError } from '@/lib/email';
 
@@ -63,6 +63,7 @@ export async function POST(req: Request) {
                 echeance: meta.echeance,
                 total: formatPrice(fromMollieAmount(meta.total_ttc || '0')),
                 remaining: formatPrice(fromMollieAmount(meta.solde_ttc || '0')),
+                due: resteDu(meta.offer_id),
               }
             : undefined,
         cgv: meta.cgv_version ? `version ${meta.cgv_version}, le ${meta.cgv_accepted_at || ''}` : undefined,
