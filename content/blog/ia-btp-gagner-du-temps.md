@@ -50,6 +50,6 @@ Ce n'est pas de la magie. C'est de l'organisation, outillée correctement.
 
 La première étape n'est pas d'acheter un logiciel. C'est de comprendre où vous perdez le plus de temps dans votre semaine.
 
-Chez Powamekka, on commence toujours par un [audit stratégique](/services/audit) : on cartographie vos processus, on identifie les 2 ou 3 tâches qui mangent le plus de temps, et on vous propose un plan d'action concret.
+Chez Powamekka, on commence toujours par un [audit stratégique](/services/audit) : on cartographie vos processus, on identifie les 2 ou 3 tâches qui mangent le plus de temps, et on vous propose un plan d'action concret. L'accompagnement se fait entièrement à distance, que votre entreprise soit dans l'agglomération rouennaise ou ailleurs en France : [notre page IA à Rouen](/agence-ia-rouen) montre comment se déroule une première automatisation de la relance des devis.
 
 Pas de jargon technique. Pas d'engagement. Juste une vision claire de ce que l'IA peut faire pour votre activité, maintenant. Si vous voulez savoir à quoi vous attendre côté budget avant de vous lancer, [cet article détaille ce qui fait varier le prix d'une automatisation](/blog/combien-coute-automatisation-pme).

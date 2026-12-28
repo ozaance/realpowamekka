@@ -8,7 +8,11 @@
 import { PRIX, creationSiteOpen } from './acquisition';
 import { onlineOrdersOpen } from './offers';
 
-export type FaqItem = { question: string; answer: string };
+/**
+ * `link` : lien interne facultatif affiché sous la réponse, sur la page
+ * seulement (il n'entre pas dans le JSON-LD, qui reste du texte brut).
+ */
+export type FaqItem = { question: string; answer: string; link?: { href: string; label: string } };
 export type FaqSection = { title: string; items: FaqItem[] };
 
 export const faqSections: FaqSection[] = [
@@ -74,6 +78,7 @@ export const faqSections: FaqSection[] = [
         question: 'Intervenez-vous partout en France ?',
         answer:
           "Oui. Powamekka exerce son activité à Rouen et accompagne des entreprises partout en France. L'accompagnement se fait uniquement à distance : visioconférence, téléphone, e-mail et partage de documents en ligne.",
+        link: { href: '/agence-ia-rouen', label: "Notre accompagnement en IA à Rouen et partout en France" },
       },
       {
         question: 'Comment savoir si mon entreprise est prête ?',
