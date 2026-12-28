@@ -144,7 +144,7 @@ check('aucun appel à Stripe', !st.calls.some((c) => c.api === 'stripe'));
 // Offres sur devis uniquement : jamais de commande en ligne (voir la section suivante).
 const QUOTE_ONLY = [
   'prototype-mvp', 'saas-standard', 'saas-premium', // projets
-  'refonte-site', 'design-ui-page', 'optimisation-page-vente', 'charte-graphique', 'migration-site', 'redaction-seo', 'strategie-instagram', // prestations sur devis
+  'refonte-site', 'design-ui-page', 'optimisation-page-vente', 'charte-graphique', 'migration-site', 'maintenance-site', 'redaction-seo', 'strategie-instagram', // prestations sur devis
   'plan-automatisation', 'integration-chatbot', 'automatisation-emails', 'formation-ia', 'audit-performance', 'tracking-analytics',
 ];
 
@@ -162,9 +162,9 @@ for (const id of orderable) {
   if (res.status !== 200 || Object.keys(after.payments).length !== before + 1 || p.amount.value !== (prices[id] / 100).toFixed(2)) mismatches.push(`${id}: ${res.status} ${p?.amount?.value}`);
 }
 check(`catalogue : ${ids.length} identifiants, dont ${QUOTE_ONLY.length} offres sur devis`, ids.length === 25 && QUOTE_ONLY.every((id) => ids.includes(id)));
-check(`montant encaissé = prix du catalogue pour les ${orderable.length} offres et prestations commandables en ligne`, orderable.length === 9 && mismatches.length === 0, JSON.stringify(mismatches) + ` (${orderable.length} identifiants)`);
+check(`montant encaissé = prix du catalogue pour les ${orderable.length} offres et prestations commandables en ligne`, orderable.length === 8 && mismatches.length === 0, JSON.stringify(mismatches) + ` (${orderable.length} identifiants)`);
 
-console.log('\n== Offres et prestations sur devis uniquement (3 projets et 13 prestations)');
+console.log('\n== Offres et prestations sur devis uniquement (3 projets et 14 prestations)');
 const beforeQuote = fakeState();
 const quoteRefused = [];
 let qip = 10;
@@ -349,7 +349,7 @@ console.log('\n== Grille tarifaire 2026 (désactivée par défaut, activée sur 
   const co3 = (body, ip) => fetch(`${APP3}/api/checkout`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': ip }, body: JSON.stringify(body) });
   const strip = (h) => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/&amp;/g, '&').replace(/[\s  ]+/g, ' ');
   // Grille validée, recopiée INDÉPENDAMMENT du code testé (euros HT). TTC = HT x 1,20.
-  const GRILLE_LIGNE = { 'landing-page': 390, 'site-vitrine': 990, 'maintenance-site': 229, 'audit-ia': 205, 'optimisation-seo': 290, 'pack-seo-local': 250, 'google-business': 150, 'chatbot-ia-basique': 390, 'audit-ux': 290 };
+  const GRILLE_LIGNE = { 'landing-page': 390, 'site-vitrine': 990, 'audit-ia': 205, 'optimisation-seo': 290, 'pack-seo-local': 250, 'google-business': 150, 'chatbot-ia-basique': 390, 'audit-ux': 290 };
   const ttcCents = (ht) => Math.round(ht * 100 * 1.2);
   const nPay = () => Object.keys(fakeState().payments).length;
 
@@ -363,11 +363,11 @@ console.log('\n== Grille tarifaire 2026 (désactivée par défaut, activée sur 
   for (const [id, ht] of Object.entries(GRILLE_LIGNE)) {
     const res = await co3({ offerId: id, provider: 'mollie', customer }, `10.10.0.${ipx++}`);
     const pay = Object.values(fakeState().payments).at(-1);
-    // Site vitrine : seule la première échéance (50 %) est encaissée en ligne ; les autres : le total TTC.
-    const attendu = ((id === 'site-vitrine' ? ttcCents(ht) / 2 : ttcCents(ht)) / 100).toFixed(2);
+    // Première échéance seulement : 50 % pour le Site vitrine, 156 € pour la Landing page ; les autres : le total TTC.
+    const attendu = ((id === 'site-vitrine' ? ttcCents(ht) / 2 : id === 'landing-page' ? 15600 : ttcCents(ht)) / 100).toFixed(2);
     if (res.status !== 200 || pay.amount.value !== attendu || pay.amount.currency !== 'EUR') ecarts.push(`${id}: ${res.status} ${pay.amount?.value} (attendu ${attendu})`);
   }
-  check('grille active : montant envoyé à Mollie = prix TTC (HT x 1,20), première échéance (50 %) pour le Site vitrine, pour les 9 offres commandables', ecarts.length === 0, JSON.stringify(ecarts));
+  check('grille active : montant envoyé à Mollie = prix TTC (HT x 1,20), première échéance (50 %) pour le Site vitrine, pour les 8 offres commandables', ecarts.length === 0, JSON.stringify(ecarts));
   const aux = Object.values(fakeState().payments).filter((p) => p.metadata?.offer_id === 'audit-ux').at(-1);
   check('grille active : libellé Mollie = nom de la grille', aux?.description === 'Powamekka : Audit UX et conversion', aux?.description);
 
@@ -378,7 +378,7 @@ console.log('\n== Grille tarifaire 2026 (désactivée par défaut, activée sur 
     const res = await co3({ offerId: id, provider: 'mollie', customer }, `10.10.1.${ipx++}`);
     if (res.status !== 403) refus.push(`${id}: ${res.status}`);
   }
-  check('grille active : les 16 offres sur devis restent refusées (403) sans paiement créé', refus.length === 0 && nPay() === nb, JSON.stringify(refus));
+  check('grille active : les 17 offres sur devis restent refusées (403) sans paiement créé', refus.length === 0 && nPay() === nb, JSON.stringify(refus));
   const st3 = await co3({ offerId: 'landing-page', provider: 'stripe' }, `10.10.1.${ipx++}`);
   check('grille active : Stripe reste fermé (403)', st3.status === 403 && nPay() === nb);
 
@@ -394,18 +394,17 @@ console.log('\n== Grille tarifaire 2026 (désactivée par défaut, activée sur 
     for (const x of attendus) if (!off3.includes(x)) manquants.push(`${id}: ${x}`);
   }
   check('grille active : chaque offre commandable affiche HT, TTC et TVA', manquants.length === 0, JSON.stringify(manquants.slice(0, 4)));
-  // « 149 € HT par mois » est le prix de l'abonnement d'hébergement de la grille, pas l'ancien prix de la Landing page.
-  check('grille active : anciens prix absents (149, 499, 2 500, 5 000, 10 000 €)', !/\b149 €(?! HT par mois)|\b499 €|2 500 €|5 000 €|10 000 €/.test(off3));
+  check('grille active : anciens prix absents (149, 499, 2 500, 5 000, 10 000 €)', !/\b149 €|178,80|\b499 €|2 500 €|5 000 €|10 000 €/.test(off3));
   const html3 = await (await fetch(APP3 + '/offres')).text();
   const c = (needle) => html3.split(needle).length - 1;
-  check('grille active : 9 boutons « Commander » et 16 « Demander un devis »', c('Commander <') === 9 && c('Demander un devis <') === 16, `(${c('Commander <')} / ${c('Demander un devis <')})`);
+  check('grille active : 8 boutons « Commander » et 17 « Demander un devis »', c('Commander <') === 8 && c('Demander un devis <') === 17, `(${c('Commander <')} / ${c('Demander un devis <')})`);
   check('grille active : mention « prix hors taxes » et aucun tiret long', off3.includes('Prix en euros hors taxes (HT)') && !/[—–]/.test(off3));
-  check('grille active : offres sur devis toujours sans prix', (off3.match(/Sur devis/g) ?? []).length >= 16);
+  check('grille active : offres sur devis toujours sans prix', (off3.match(/Sur devis/g) ?? []).length >= 17);
 
   // 4 bis. Échéancier : libellés affichés sur la page Offres.
-  const libelles = ['Acompte de 594 € TTC à la commande, puis 594 € TTC avant la livraison.', 'Paiement de 468 € TTC à la commande.', "Paiement en 3 échéances : 40 % à l'acceptation du devis, 40 % après validation de la conception, 20 % avant la livraison finale."];
+  const libelles = ['Acompte de 594 € TTC à la commande, puis 594 € TTC avant la livraison.', 'Paiement en 3 fois sans frais : 156 € à la commande, 156 € à la livraison, 156 € 30 jours après la livraison.', "Paiement en 3 échéances : 40 % à l'acceptation du devis, 40 % après validation de la conception, 20 % avant la livraison finale."];
   check('grille active : échéanciers affichés (Landing page, Site vitrine, MVP et SaaS)', libelles.every((x) => off3.includes(x)) && (off3.match(/Paiement en 3 échéances/g) ?? []).length === 3, '');
-  check("grille active : 13 prestations sur devis, paiement intégral à l'acceptation du devis", (off3.match(/Paiement intégral à l'acceptation du devis\./g) ?? []).length === 13, String((off3.match(/Paiement intégral à l'acceptation du devis\./g) ?? []).length));
+  check("grille active : 14 prestations sur devis, paiement intégral à l'acceptation du devis", (off3.match(/Paiement intégral à l'acceptation du devis\./g) ?? []).length === 14, String((off3.match(/Paiement intégral à l'acceptation du devis\./g) ?? []).length));
   check('grille désactivée : aucun libellé d\'échéancier ni d\'acompte', !/acompte|Paiement en 3 échéances|Paiement intégral à l'acceptation|Paiement de \d/i.test(off1));
 
   // 4 ter. Paiements : Site vitrine en deux fois, les autres en une fois ; métadonnées et libellé Mollie.
@@ -414,35 +413,41 @@ console.log('\n== Grille tarifaire 2026 (désactivée par défaut, activée sur 
   check('Site vitrine : 594,00 € TTC encaissés à la commande, libellé « acompte 1/2 »', vit?.amount.value === '594.00' && vit?.description === 'Powamekka : Site vitrine (acompte 1/2)', `${vit?.amount?.value} ${vit?.description}`);
   check('Site vitrine : métadonnées d\'échéance (1/2, total 1188,00, solde 594,00)', vit?.metadata?.echeance === '1/2' && vit?.metadata?.total_ttc === '1188.00' && vit?.metadata?.solde_ttc === '594.00' && vit?.metadata?.grille === '2026', JSON.stringify(vit?.metadata));
   const lan = dernierPaiement('landing-page');
-  check('Landing page : 468,00 € TTC en une fois, sans échéance', lan?.amount.value === '468.00' && lan?.description === 'Powamekka : Landing page' && !('echeance' in lan.metadata) && lan.metadata.grille === '2026', JSON.stringify(lan?.metadata));
-  const unePasEcheance = Object.keys(GRILLE_LIGNE).filter((id) => id !== 'site-vitrine').every((id) => !('echeance' in (dernierPaiement(id)?.metadata ?? {})));
-  check('seul le Site vitrine est payé en plusieurs échéances', unePasEcheance);
+  const uni = dernierPaiement('audit-ia');
+  check('Landing page : 156,00 € TTC à la commande (1/3, total 468,00, solde 312,00)', lan?.amount.value === '156.00' && lan?.description === 'Powamekka : Landing page (acompte 1/3)' && lan.metadata.echeance === '1/3' && lan.metadata.total_ttc === '468.00' && lan.metadata.solde_ttc === '312.00' && lan.metadata.grille === '2026', JSON.stringify(lan?.metadata));
+  const unePasEcheance = Object.keys(GRILLE_LIGNE).filter((id) => id !== 'site-vitrine' && id !== 'landing-page').every((id) => !('echeance' in (dernierPaiement(id)?.metadata ?? {})));
+  check('seuls la Landing page et le Site vitrine sont payés en plusieurs échéances', unePasEcheance);
 
   // 4 quater. Notification interne, page de confirmation (acompte puis paiement unique).
   const wh3 = (id) => { const f = new FormData(); f.set('id', id); return fetch(`${APP3}/api/mollie/webhook`, { method: 'POST', body: f }); };
   await mock('/__reset');
-  setFake((s) => { s.payments[vit.id].status = 'paid'; s.payments[lan.id].status = 'paid'; });
+  setFake((s) => { s.payments[vit.id].status = 'paid'; s.payments[lan.id].status = 'paid'; s.payments[uni.id].status = 'paid'; });
   r = await wh3(vit.id);
   let mails = await deliveries();
   const unesc = (h) => strip(h).replace(/&#(\d+);/g, (m, n) => String.fromCharCode(Number(n)));
   const norm1 = (x) => x.replace(/[\s\u00a0\u202f]+/g, ' ');
   const sujet = norm1(mails[0]?.payload.subject ?? ''), corps = unesc(mails[0]?.payload.html ?? '');
   check('notification de l\'acompte : sujet, montant TTC, échéance, total, solde et rappel de facturation', r.status === 200 && sujet.includes('594 € TTC') && sujet.includes('acompte 1/2') && ['594 € TTC', '1/2', 'Total de la commande', '1 188 € TTC', 'Solde à facturer', 'avant la livraison', "Émettre la facture d'acompte"].every((x) => corps.replace(/[\s  ]+/g, ' ').includes(x)), sujet);
-  r = await wh3(lan.id);
+  r = await wh3(uni.id);
   mails = await deliveries();
   const corpsL = unesc(mails[1]?.payload.html ?? '');
-  check('notification d\'un paiement unique : montant TTC, rappel de facturation, aucune échéance', r.status === 200 && norm1(mails[1]?.payload.subject ?? '').includes('468 € TTC') && corpsL.includes('Émettre la facture (TVA 20 %)') && !corpsL.includes('Solde à facturer'), mails[1]?.payload.subject);
+  check('notification d\'un paiement unique : montant TTC, rappel de facturation, aucune échéance', r.status === 200 && norm1(mails[1]?.payload.subject ?? '').includes('246 € TTC') && corpsL.includes('Émettre la facture (TVA 20 %)') && !corpsL.includes('Solde à facturer'), mails[1]?.payload.subject);
   const merciV = strip(await (await fetch(`${APP3}/merci?mollie_id=${vit.id}`)).text());
   check('page de confirmation de l\'acompte : montant TTC et solde à régler avant la livraison', merciV.includes('594 € TTC') && merciV.includes('Ce paiement est l\'acompte de votre commande') && merciV.includes('Le solde de 594 € TTC est à régler avant la livraison'));
-  const merciL = strip(await (await fetch(`${APP3}/merci?mollie_id=${lan.id}`)).text());
-  check('page de confirmation d\'un paiement unique : montant TTC, pas de solde', merciL.includes('468 € TTC') && !merciL.includes('acompte'));
+  const merciL = strip(await (await fetch(`${APP3}/merci?mollie_id=${uni.id}`)).text());
+  check('page de confirmation d\'un paiement unique : montant TTC, pas de solde', merciL.includes('246 € TTC') && !merciL.includes('acompte'));
+  const merci3 = strip(await (await fetch(`${APP3}/merci?mollie_id=${lan.id}`)).text());
+  check('Landing page, page de confirmation : 156 € reçus, solde de 312 € en deux fois', merci3.includes('156 € TTC') && merci3.includes('Le solde de 312 € TTC est à régler en deux fois, à la livraison puis 30 jours après'));
+  r = await wh3(lan.id);
+  const corps3 = unesc((await deliveries())[2]?.payload.html ?? '');
+  check('Landing page, notification : solde en deux fois, une seule facture de solde', r.status === 200 && corps3.includes('312 € TTC, en deux fois') && corps3.includes('une seule, même réglée en deux fois'));
   const merci1 = strip(await (await fetch(`${APP}/merci?mollie_id=${created.id}`)).text());
   check('grille désactivée : page de confirmation inchangée (montant sans « TTC », pas d\'acompte)', merci1.includes("Votre paiement de 149 € pour l'offre") && !merci1.includes('TTC') && !merci1.includes('acompte'));
   await mock('/__reset');
 
   // 4 quinquies. Fiches de la Landing page et du Site vitrine : inclus, non inclus, hébergement et abonnement.
   const cartes = ['Landing page', 'Site vitrine'];
-  const fiches = ["12 mois d'hébergement inclus", '2 séries de révisions', 'Mise en ligne', 'Non inclus', 'Nom de domaine : enregistré à votre nom', 'Licences, API et services tiers', 'Aucune garantie de positionnement sur Google ni de résultat commercial', "149 € HT par mois (178,80 € TTC)", "uniquement sur votre accord écrit, sans reconduction automatique", 'Délai confirmé après cadrage et réception de vos éléments'];
+  const fiches = ["12 mois d'hébergement inclus", '2 séries de révisions', 'Mise en ligne', 'Non inclus', 'Nom de domaine : enregistré à votre nom', 'Licences, API et services tiers', 'Aucune garantie de positionnement sur Google ni de résultat commercial', "Hébergement essentiel à 16,58 € HT par mois (19,90 € TTC)", "Maintenance et accompagnement à 82,50 € HT par mois (99 € TTC)", "uniquement sur votre accord écrit, sans engagement annuel, résiliable avec un préavis d'un mois", 'Délai confirmé après cadrage et réception de vos éléments'];
   const manqF = fiches.filter((x) => !off3.includes(x));
   check('grille active : fiches Landing page et Site vitrine complètes (inclus, non inclus, hébergement, abonnement, délai conditionné)', manqF.length === 0 && (off3.match(/12 mois d'hébergement inclus/g) ?? []).length === 2, JSON.stringify(manqF));
   check('grille active : aucune promesse de résultat, de délai chiffré ni de classement dans les fiches', !/garanti(?!e de| de)|en 24 ?h|en \d+ jours|premier sur Google|résultats? garantis?/i.test(off3.replace('Aucune garantie de positionnement sur Google ni de résultat commercial', '')));
@@ -479,12 +484,13 @@ console.log('\n== Commande en ligne fermée (valeur de production par défaut, q
   const t4 = strip4(h4);
   const c4 = (n) => h4.split(n).length - 1;
   check('commande fermée : 25 « Demander un devis », aucun « Commander »', c4('Demander un devis <') === 25 && c4('Commander <') === 0, `(${c4('Demander un devis <')} / ${c4('Commander <')})`);
-  check('commande fermée : aucun prix obsolète affiché (149, 205, 229, 499 €), « Sur devis » partout', !/\b(149|205|229|499|2 500|5 000|10 000) €/.test(t4) && (t4.match(/Sur devis/g) ?? []).length >= 25, '');
+  check('commande fermée : aucun prix obsolète affiché (149, 205, 229, 499 €), « Sur devis » pour les 23 autres offres', !/\b(149|205|229|499|2 500|5 000|10 000) €/.test(t4) && (t4.match(/Sur devis/g) ?? []).length >= 23, '');
+  check('commande fermée : Landing page dès 468 € TTC en 3 fois, Site vitrine dès 1 188 € TTC', t4.includes('Dès 468 € TTC') && t4.includes('156 € à la commande, 156 € à la livraison, 156 € 30 jours après la livraison') && t4.includes('Dès 1 188 € TTC'));
   check('commande fermée : textes de la page Offres cohérents (aucune promesse de commande ni de paiement en ligne)', t4.includes('un devis pour chaque projet') && !/Commandez|commander directement|paiement sécurisé par Mollie/i.test(t4));
   const ld4 = [...h4.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((j) => j['@type'] === 'OfferCatalog');
   check('commande fermée : aucun prix dans les données structurées', (ld4?.itemListElement ?? []).every((o) => !o.price && !o.priceSpecification));
   const faq4 = strip4(await (await fetch(APP4 + '/faq')).text());
-  check('commande fermée : FAQ décrivant le parcours par devis', faq4.includes('chaque projet démarre par une demande de devis') && !faq4.includes('se commandent directement'));
+  check('commande fermée : FAQ décrivant le parcours par devis', faq4.includes('chaque projet démarre par une demande de devis') && faq4.includes('commence à 468 € TTC (390 € HT), payable en 3 fois sans frais') && !faq4.includes('se commandent directement'));
   // La FAQ est une page statique : elle lit l'indicateur à la construction (Vercel reconstruit à chaque changement
   // de variable), donc seule la valeur de production par défaut est vérifiée ici.
   const faqLd = [...(await (await fetch(APP4 + '/faq')).text()).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((j) => j['@type'] === 'FAQPage');
@@ -516,7 +522,7 @@ console.log('\n== Contenu et référencement');
   check('page /agence-ia-rouen : un seul h1 contenant « IA à Rouen », titre avec « IA à Rouen », canonique propre', h1s.length === 1 && h1s[0].includes('IA à Rouen') && /<title>[^<]*IA à Rouen[^<]*<\/title>/.test(rouenHtml) && rouenHtml.includes('<link rel="canonical" href="https://www.powamekka.com/agence-ia-rouen"'), JSON.stringify(h1s));
   const rouenLd = [...rouenHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => [].concat(JSON.parse(m[1])));
   check('page /agence-ia-rouen : données structurées Service, BreadcrumbList et FAQPage', ['Service', 'BreadcrumbList', 'FAQPage'].every((t) => rouenLd.some((j) => j['@type'] === t)));
-  check('page /agence-ia-rouen : accompagnement à distance affirmé, clientèle professionnelle, aucun tiret long', rouenT.includes('uniquement à distance') && rouenT.includes('exclusivement avec des professionnels') && !/[—–]/.test(rouenT));
+  check('page /agence-ia-rouen : accompagnement à distance affirmé, IA réservée aux professionnels, sites ouverts aux particuliers, aucun tiret long', rouenT.includes('uniquement à distance') && rouenT.includes('exclusivement aux professionnels') && rouenT.includes('nous accompagnons aussi les particuliers') && !/[—–]/.test(rouenT));
   const sitemapXml = await (await fetch(APP + '/sitemap.xml')).text();
   const iaHtml = await (await fetch(APP + '/services/ia')).text();
   check('page /agence-ia-rouen : présente dans le sitemap, liée depuis l\'accueil et /services/ia', sitemapXml.includes('https://www.powamekka.com/agence-ia-rouen</loc>') && pagesTexte[0].includes('href="/agence-ia-rouen"') && iaHtml.includes('href="/agence-ia-rouen"'));
@@ -545,37 +551,124 @@ check('en-têtes de sécurité présents', r.headers.get('x-frame-options') === 
 console.log('\n== Pages légales');
 {
   const strip = (h) => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/[\s\u00a0\u202f]+/g, ' ');
+  // Hors production, le build de test sert les projets de l'ouverture (lib/legal-ouverture.ts). Le verrou de production
+  // est vérifié par tests/verrou-production.mjs, sur un build construit avec VERCEL_ENV=production.
   const ml = strip(await (await fetch(APP + '/mentions-legales')).text());
   const pc = strip(await (await fetch(APP + '/confidentialite')).text());
   check('mentions légales : identité, SIREN, SIRET, TVA, adresse, téléphone, hébergeur', ['Osee DIAMPO SENGELE EI', '822 349 841', '822 349 841 00012', 'FR35822349841', "22 rue d'Ottmarsheim", '+33 6 35 09 79 80', 'Vercel Inc.', 'contact@powamekka.com'].every((x) => ml.includes(x)));
   check('politique de confidentialité : responsable, prestataires, droits, CNIL', ['Osee DIAMPO SENGELE EI', 'Mollie B.V.', 'Resend', 'Vercel Inc.', 'CNIL'].every((x) => pc.includes(x)));
-  check('aucun champ à compléter ni tiret long dans les pages légales', !/\[À|\[A |À FOURNIR|À DÉCIDER|À VALIDER|[—–]/.test(ml + pc));
-  check("confidentialité : mesure d'audience Vercel Web Analytics, sans cookie, base légale, opposition, date du 27 novembre 2026", ["Mesure d'audience", 'Vercel Web Analytics', 'sans cookie', 'intérêt légitime', 'Dernière mise à jour : 27 novembre 2026', 'aucun cookie'].every((x) => pc.includes(x)) && !pc.includes("aucun cookie de mesure d'audience"));
-  check("mentions légales : aucune contradiction avec la mesure d'audience, date du 27 novembre 2026", ml.includes('Vercel Web Analytics') && ml.includes('Dernière mise à jour : 27 novembre 2026') && !ml.includes("aucun cookie de mesure d'audience"));
+  check('aucun champ à compléter ni tiret long dans les pages légales', !/\[À|\[A |À FOURNIR|À DÉCIDER|À VALIDER|[—–]/.test(ml + pc) && ml.includes('Projet, non publié'));
+  check('mentions légales : professionnels et particuliers, aucun médiateur annoncé sans adhésion', ml.includes('aux professionnels et aux particuliers') && ml.includes("n'est pas une commande") && !/exclusivement aux professionnels|Médiateur de la consommation/.test(ml));
+  check('confidentialité : formulaire Meta, rappel demandé, 12 mois, bases légales, destinataires, aucune publicité tierce', ['Formulaire instantané sur Facebook et Instagram', 'Leads Center', 'Meta Platforms Ireland Limited', 'seulement si vous l\'avez demandé explicitement', '12 mois à compter de la collecte ou du dernier échange venant de vous', 'article 6.1.b du RGPD', "Aucun paiement n'est actuellement traité par Stripe", 'sans leur consentement préalable', 'paramètres UTM', 'ne vend pas vos données'].every((x) => pc.includes(x)) && !/[^i]3 ans après le dernier échange/.test(pc));
+  check("confidentialité : mesure d'audience Vercel Web Analytics, sans cookie, base légale, opposition", ["Mesure d'audience", 'Vercel Web Analytics', 'sans cookie', 'intérêt légitime', 'aucun cookie'].every((x) => pc.includes(x)) && !pc.includes("aucun cookie de mesure d'audience"));
+  check("mentions légales : aucune contradiction avec la mesure d'audience", ml.includes('Vercel Web Analytics') && !ml.includes("aucun cookie de mesure d'audience"));
+  check('confidentialité : prospection entre professionnels (sources, base légale, durées, opposition, Namecheap)', ['Prospection commerciale auprès des professionnels', "sites d'entreprises, annuaires professionnels et registres publics", 'article 6.1.f du RGPD', 'analyse digitale gratuite', '12 mois après la collecte ou le dernier échange émanant du prospect', 'au moins 3 ans', "en répondant à l'e-mail reçu", 'envoi des e-mails de prospection'].every((x) => pc.includes(x)) && !pc.includes('ni utilisée à des fins publicitaires') && !/Gmail|Google/.test(pc));
   const { readFileSync } = await import('node:fs');
   const layoutSrc = readFileSync(new URL('../app/layout.tsx', import.meta.url), 'utf8');
   check('layout racine : composant Analytics de @vercel/analytics/next rendu une fois', layoutSrc.includes('import { Analytics } from "@vercel/analytics/next"') && (layoutSrc.match(/<Analytics \/>/g) || []).length === 1);
   const cgvT = strip(await (await fetch(APP + '/cgv')).text());
-  check('CGV : identité de l\'éditeur, version, B2B exclusif, devis valables 30 jours, aucun escompte', ['Osee DIAMPO SENGELE EI', 'Version 1.0', 'exclusivement réservées aux professionnels', 'valables 30 jours', "Aucun escompte n'est accordé"].every((x) => cgvT.includes(x)));
-  check('CGV : date de version inchangée (26 novembre 2026)', cgvT.includes('en vigueur à compter du 26 novembre 2026'));
-  check('CGV : échéanciers décidés (100 %, 50/50, 40/40/20, prestations sur devis à l\'acceptation)', ['Landing page : 100 % à la commande', 'Site vitrine : 50 % à la commande, 50 % avant la livraison', "40 % à l'acceptation du devis, 40 % après validation de la conception, 20 % avant la livraison finale", "Prestations à la carte sur devis : 100 % à l'acceptation du devis", 'Le dernier paiement est exigible avant la mise en production'].every((x) => cgvT.includes(x)));
-  check('CGV : pénalités (trois fois le taux légal) et indemnité de 40 euros, TVA 20 %', cgvT.includes("trois fois le taux d'intérêt légal") && cgvT.includes('40 euros') && cgvT.includes('TVA est facturée en sus au taux de 20 %'));
-  check('CGV : hébergement 12 mois, abonnement 149 € HT par mois sur accord écrit, sans reconduction automatique, préavis d\'un mois, sauvegardes 30 jours', ["12 mois d'hébergement", '149 € HT par mois (178,80 € TTC)', 'accord écrit préalable', "aucun abonnement n'est renouvelé automatiquement", "préavis d'un mois", 'conservées 30 jours'].every((x) => cgvT.includes(x)));
-  check('CGV : aucun prix MVP ou SaaS publié, aucun champ à compléter, aucun tiret long, aucune clause non vérifiée (plafond de responsabilité, tribunal désigné)', !/3 000 €|6 000 €|12 000 €|3 600 €|7 200 €|14 400 €/.test(cgvT) && !/\[À|À FOURNIR|À DÉCIDER|À VALIDER|[—–]/.test(cgvT) && !/plafon|Mulhouse|dommages indirects/i.test(cgvT));
+  check('textes de l\'ouverture : annoncés en tête comme projets non validés et non applicables', [ml, cgvT].every((x) => x.includes('Projet non applicable') && x.includes('Projet de texte non validé, non publié et non applicable')));
+  check('confidentialité : version définitive et datée, sans mention de projet', /Dernière mise à jour : \d+ \S+ 20\d\d/.test(pc) && !/Projet non applicable|non publié/.test(pc));
+  check('confidentialité : prénom, budget, délai, rôle de Meta, transferts, droits, limites de suppression, base légale des représentants', ['nom et prénom', 'budget et délai souhaités', 'tableau de suivi interne de POWAMEKKA', 'dans la mesure où Meta le permet', 'POWAMEKKA ne peut ni supprimer ni contrôler les données que Meta conserve', 'si vous représentez une entreprise', 'si vous agissez pour vous-même', "POWAMEKKA est responsable de l'utilisation", 'sous sa responsabilité', 'Meta Platforms, Inc., aux États-Unis', 'cadre de protection des données UE-États-Unis', 'professionnels ou particuliers', "droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité", 'réclamation à la CNIL', 'preuve de cette demande'].every((x) => pc.includes(x)));
+  check('CGV pro 1.1 : identité, version, professionnels seulement, contrats antérieurs préservés, devis 30 jours', ['Osee DIAMPO SENGELE EI', 'Version 1.1', "s'appliquent aux clients professionnels", 'gardent leurs propres conditions', 'valables 30 jours', "Aucun escompte n'est accordé"].every((x) => cgvT.includes(x)));
+  check('CGV pro 1.1 : trois échéances de 156 €, accordées sans organisme de financement, autres prestations selon devis', ['468 € TTC est payable en trois fois, sans frais ni intérêts', '156 € TTC à la commande', '156 € TTC à la livraison', '156 € TTC 30 jours après la livraison', 'sans organisme de financement', "l'échéancier est indiqué dans le devis"].every((x) => cgvT.includes(x)) && !cgvT.includes('100 % à la commande'));
+  check('CGV pro 1.1 : livraison définie et datée, usage du site avant la dernière échéance, sept jours ouvrés, silence sans validation', ["remise effective d'un site fonctionnel et conforme au devis", 'Sa date est constatée par écrit', "n'en limite pas l'usage", 'sept jours ouvrés', 'Le silence du Client ne vaut pas validation'].every((x) => cgvT.includes(x)));
+  check('CGV pro 1.1 : relances, mise en demeure, aucune suspension automatique, pénalités légales, TVA 20 %', ['une première relance, puis une seconde relance écrite', 'mise en demeure', "n'est ni suspendu ni supprimé automatiquement", "trois fois le taux d'intérêt légal", '40 euros', 'TVA est facturée en sus au taux de 20 %'].every((x) => cgvT.includes(x)));
+  check('CGV pro 1.1 : usage autorisé dès la livraison, cession au paiement intégral, contenus du client, licences tierces', ['Dès la livraison, le Client est autorisé à utiliser le site', 'Au paiement intégral du prix, POWAMEKKA cède', 'Le Client conserve ses droits sur les contenus', 'leurs propres licences'].every((x) => cgvT.includes(x)));
+  check('CGV pro 1.1 : annulation au travail réalisé, sans pénalité forfaitaire', ['Article 14. Annulation', 'travail effectivement réalisé', "Aucune pénalité forfaitaire d'annulation"].every((x) => cgvT.includes(x)));
+  check('CGV pro 1.1 : deux abonnements, ancien tarif absent', ['16,58 € HT par mois (19,90 € TTC)', '82,50 € HT par mois (99 € TTC)', "préavis d'un mois", 'conservée 30 jours'].every((x) => cgvT.includes(x)) && !/149 €|178,80/.test(cgvT));
+  const nums = [...cgvT.matchAll(/Article (\d+)\. /g)].map((x) => Number(x[1]));
+  check('CGV pro 1.1 : articles 1 à 18 dans l’ordre', JSON.stringify(nums) === JSON.stringify(Array.from({ length: 18 }, (_, i) => i + 1)), JSON.stringify(nums));
+  check('CGV pro 1.1 : aucun champ à compléter, aucun tiret long, aucune clause non vérifiée', !/\[À|À FOURNIR|À DÉCIDER|À VALIDER|[—–]/.test(cgvT) && !/plafon|Mulhouse|dommages indirects/i.test(cgvT));
+  check('CGV particuliers : 404 tant que le médiateur manque, aucun lien', (await fetch(APP + '/cgv-particuliers')).status === 404 && !(await (await fetch(APP + '/')).text()).includes('/cgv-particuliers'));
   const home = await (await fetch(APP + '/')).text();
   check('pied de page : lien vers les conditions de vente', home.includes('href="/cgv"'));
   check('pied de page : liens vers les mentions légales et la confidentialité', home.includes('href="/mentions-legales"') && home.includes('href="/confidentialite"'));
+}
+
+console.log('\n== /creation-site-internet (page de campagne)');
+{
+  const APP4 = process.env.APP4_URL;
+  const res = await fetch(APP4 + '/creation-site-internet');
+  const html = await res.text();
+  const corps = html.replace(/<script[\s\S]*?<\/script>/g, ' ');
+  const txt = corps.replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/[\s\u00a0\u202f]+/g, ' ');
+  check('page servie hors production → 200', res.status === 200, `(reçu ${res.status})`);
+  check('prix de départ : 468 € TTC avant 390 € HT', txt.includes('468 € TTC') && txt.includes('390 € HT') && txt.indexOf('468 € TTC') < txt.indexOf('390 € HT'));
+  check('site d\'une page, professionnels et particuliers annoncés', txt.includes("Site d’une page, à partir de") && txt.includes('les professionnels et les particuliers'));
+  check('paiement en 3 fois : annoncé, détaillé, sans organisme de crédit, site utilisable avant le dernier paiement', ['Payable en 3 fois sans frais', '3 × 156 € : 156 € à la commande, 156 € à la livraison, 156 € 30 jours après la livraison', 'sans organisme de crédit', 'utilisable dès la livraison, avant le dernier paiement'].every((x) => txt.includes(x)));
+  check('demande de rappel : case facultative, non précochée', /<input type="checkbox" name="rappel"/.test(corps) && !/name="rappel"[^>]*checked/.test(corps) && txt.includes('Je demande à être rappelé par téléphone au sujet de mon projet (facultatif)'));
+  check('site de plusieurs pages à 1 188 € TTC (990 € HT)', txt.includes('1 188 € TTC') && txt.includes('990 € HT'));
+  check('deux abonnements : 19,90 € TTC (16,58 € HT) et 99 € TTC (82,50 € HT) par mois', /Hébergement essentiel 19,90 € TTC par mois soit 16,58 € HT/.test(txt) && /Maintenance et accompagnement 99 € TTC par mois soit 82,50 € HT/.test(txt));
+  check('abonnements : une heure par mois non reportable, échange de 30 minutes par trimestre, jours ouvrés, sauvegarde hebdomadaire conservée 30 jours, rappel 60 jours avant, facturation mensuelle', ['1 heure de modifications mineures par mois, non reportable', 'Un échange personnalisé de 30 minutes par trimestre', 'Assistance technique les jours ouvrés', 'Sauvegarde hebdomadaire, conservée 30 jours', 'Nous vous prévenons 60 jours avant la fin des 12 mois', 'La facturation est mensuelle', 'Une nouvelle page, une nouvelle fonctionnalité ou une refonte fait l’objet d’un devis'].every((x) => txt.includes(x)));
+  check('ancien abonnement absent (149 € HT, 178,80 € TTC)', !/\b149\b|178,80/.test(txt));
+  const euros = (x) => Math.round(Number(x.replace(/\s/g, '').replace(',', '.')) * 100);
+  const couples = [...txt.matchAll(/([\d ]+(?:,\d\d)?) € TTC(?: par mois)? soit ([\d ]+(?:,\d\d)?) € HT/g)].map((x) => [euros(x[1]), euros(x[2])]);
+  check('TVA 20 % : chaque prix TTC affiché correspond à son prix HT', couples.length === 4 && couples.every(([ttc, ht]) => Math.round(ht * 1.2) === ttc), JSON.stringify(couples));
+  check('abonnements : facultatifs, accord préalable, sans engagement annuel, préavis d\'un mois, transfert expliqué', ['facultatifs et sans engagement annuel', 'Aucun prélèvement sans votre accord préalable', 'préavis d’un mois', 'Nous vous remettons les fichiers de votre site', 'Sans abonnement ni transfert, le site ne peut pas rester en ligne'].every((x) => txt.includes(x)));
+  check('abonnements : aucune promesse illimitée, 24 h ou 7 j, ni délai chiffré d\'intervention', !/illimit|24 ?h|7 ?j|24\/7|sous \d+ (h|j)/i.test(txt));
+  check('refonte, boutique, réservation et sur mesure : quatre lignes « Sur devis »', (corps.match(/>Sur devis</g) || []).length === 4);
+  check('six prestations ouvertes aux professionnels et aux particuliers', txt.includes('Toutes ces prestations s’adressent aux professionnels et aux particuliers') && txt.includes('refonte, boutique en ligne, système de réservation et développement web sur mesure. Les quatre dernières se chiffrent sur devis'));
+  check('créations : statut affiché pour chacune, jamais présentées comme clientes', (txt.match(/Maison (Burger|Tresses) (Restaurant |Salon de coiffure )?Concept de démonstration/g) || []).length === 4 && (txt.match(/Maison Bijou (Bijouterie )?Site en ligne, nom modifié/g) || []).length === 2 && !/réalisations? clients?/i.test(txt));
+  check('CTA « Demander mon devis gratuit » : premier écran, offres, créations et formulaire ; WhatsApp à côté de chacun', (corps.match(/href="#demande">Demander mon devis gratuit</g) || []).length === 3 && /type="submit"[^>]*>Demander mon devis gratuit</.test(corps) && (corps.match(/>Écrire sur WhatsApp</g) || []).length === 4);
+  check('aucun bouton de commande, aucune animation d\'ouverture, un seul h1', !/Commander|cn-loader/.test(corps) && (corps.match(/<h1/g) || []).length === 1);
+  check('aucun tiret long, aucun champ à compléter, aucun médiateur annoncé', !/[—–]|\[À|\[à|médiateur/i.test(txt));
+  check('page non indexée et absente du sitemap', /name="robots" content="noindex/.test(html) && !(await (await fetch(APP4 + '/sitemap.xml')).text()).includes('creation-site-internet'));
+  check('pixel absent par défaut : ni script Meta, ni bandeau', !/connect\.facebook|cs-consent|cookies publicitaires/i.test(html));
+
+  const lead = { name: 'Camille Martin', email: 'camille@exemple.fr', phone: '+33 6 00 00 00 00', profil: 'particulier', projet: 'une-page', message: '', service: 'Création de site internet' };
+  await mock('/__reset'); await mock('/__mode', { mode: 'ok' });
+  let r = await contact({ ...lead, utm: { utm_source: 'meta', utm_campaign: '<img src=x>', fbclid: 'IDENTIFIANT', utm_autre: 'INCONNU' } }, '10.9.0.1');
+  let d = await deliveries();
+  const mail = d[0]?.payload.html ?? '';
+  check('particulier, sans message ni SIREN → 200 et un e-mail', r.status === 200 && d.length === 1, `(reçu ${r.status})`);
+  check('e-mail : profil, projet, téléphone et UTM', ['Particulier', 'Un site d’une page', '+33 6 00 00 00 00', 'utm_source', 'meta'].every((x) => mail.includes(x)) && d[0]?.payload.subject.includes('(Particulier)'));
+  check('sans demande de rappel : e-mail « ne pas appeler »', mail.includes('ne pas appeler'));
+  check('UTM échappés ; fbclid et paramètres inconnus ignorés', mail.includes('&#60;img') && !/<img|IDENTIFIANT|INCONNU/.test(mail));
+  r = await contact({ ...lead, profil: 'professionnel', phone: '', projet: 'sur-mesure' }, '10.9.0.2');
+  d = await deliveries();
+  check('professionnel sans téléphone ni UTM → 200', r.status === 200 && d.length === 2 && !d[1].payload.html.includes('utm_'));
+  r = await contact({ ...lead, projet: 'refonte' }, '10.9.0.5');
+  d = await deliveries();
+  check('particulier, demande de refonte → 200 et un e-mail', r.status === 200 && d.length === 3 && d[2].payload.html.includes('La refonte d’un site existant') && d[2].payload.html.includes('Particulier'));
+  const options = [...corps.matchAll(/<option value="([^"]+)"/g)].map((x) => x[1]);
+  let recus = 0;
+  for (const [i, projet] of options.entries()) recus += (await contact({ ...lead, projet }, `10.9.1.${i + 1}`)).status === 200 ? 1 : 0;
+  check('particulier : chaque choix du formulaire est accepté par le serveur', options.length === 7 && recus === 7, JSON.stringify(options));
+  for (const [nom, over] of [['profil inconnu', { profil: 'constructor' }], ['projet inconnu', { projet: '<b>' }], ['téléphone invalide', { phone: 'abc' }], ['e-mail invalide', { email: 'x' }]]) {
+    r = await contact({ ...lead, ...over }, '10.9.0.3');
+    check(`${nom} → 400, aucun envoi`, r.status === 400 && (await deliveries()).length === 10, `(reçu ${r.status})`);
+  }
+  r = await contact({ ...lead, phone: '', rappel: 'oui' }, '10.9.0.6');
+  check('rappel demandé sans téléphone → 400, aucun envoi', r.status === 400 && (await deliveries()).length === 10, `(reçu ${r.status})`);
+  r = await contact({ ...lead, rappel: 'oui' }, '10.9.0.7');
+  const preuve = (await deliveries()).at(-1)?.payload.html ?? '';
+  check('rappel demandé → e-mail avec date et texte de la case (preuve)', r.status === 200 && /Demandé le \d+/.test(preuve) && preuve.includes('Je demande à être rappelé par téléphone'));
+  r = await contact({ name: 'A', email: 'a@exemple.fr', message: '' }, '10.9.0.4');
+  check('formulaire classique : message toujours obligatoire', r.status === 400);
+}
+
+console.log('\n== Demandes de paiement Stripe (mode test, sans appel)');
+{
+  const { ECHEANCES, demande, verifieCle } = await import('../scripts/stripe-demande-paiement.mjs');
+  const refuse = (fn) => { try { fn(); return false; } catch { return true; } };
+  check('trois demandes de 156 € TTC, total 468 €', ECHEANCES.length === 3 && ECHEANCES.every((e) => e.centimes === 15600));
+  const p = demande('D-2027-001', 2);
+  check('carte seulement, lien à usage unique, source reconnue par le webhook, échéance et devis tracés', JSON.stringify(p.payment_method_types) === '["card"]' && p.restrictions.completed_sessions.limit === 1 && p.metadata.source === 'powamekka.com' && p.metadata.echeance === '2/3' && p.metadata.devis === 'D-2027-001');
+  check('aucune carte enregistrée, aucun prélèvement, aucune facture Stripe', !/setup_future_usage|subscription|invoice_creation/.test(JSON.stringify(p)));
+  check('clé réelle, clé vide, échéance ou devis invalide : refusés', [() => verifieCle('sk_' + 'live_x'), () => verifieCle(''), () => verifieCle(undefined), () => demande('D-2027-001', 4), () => demande('', 1)].every(refuse) && verifieCle('sk_test_x') === 'sk_test_x');
 }
 
 console.log('\n== Page Offres : boutons de commande');
 {
   const html = await (await fetch(APP + '/offres')).text();
   const count = (needle) => html.split(needle).length - 1;
-  check('16 boutons « Demander un devis » (3 projets et 13 prestations)', count('Demander un devis <') === 16, `(trouvés ${count('Demander un devis <')})`);
-  check('9 boutons « Commander » (Landing page, Site vitrine, 7 prestations à la carte)', count('Commander <') === 9, `(trouvés ${count('Commander <')})`);
+  check('17 boutons « Demander un devis » (3 projets et 14 prestations)', count('Demander un devis <') === 17, `(trouvés ${count('Demander un devis <')})`);
+  check('8 boutons « Commander » (Landing page, Site vitrine, 6 prestations à la carte)', count('Commander <') === 8, `(trouvés ${count('Commander <')})`);
   const norm = (s) => s.replace(/[\s\u00a0\u202f]+/g, ' ');
   const text = norm(html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' '));
-  check('aucun prix affiché pour les projets sur devis (2 500, 5 000, 10 000 €)', !/2 500 €|5 000 €|10 000 €/.test(text) && count('Sur devis<') + count('Sur devis ') >= 16, `(« Sur devis » : ${count('Sur devis<')})`);
+  check('ancienne maintenance à 229 € remplacée par une intervention ponctuelle sur devis', text.includes('Intervention technique ponctuelle') && !/Maintenance de site|229 €/.test(text));
+  check('aucun prix affiché pour les projets sur devis (2 500, 5 000, 10 000 €)', !/2 500 €|5 000 €|10 000 €/.test(text) && count('Sur devis<') + count('Sur devis ') >= 17, `(« Sur devis » : ${count('Sur devis<')})`);
   const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((j) => j['@type'] === 'OfferCatalog');
   const ldPrices = (ld?.itemListElement ?? []).map((o) => o.price).filter(Boolean);
   check('balisage JSON-LD : seuls Landing page et Site vitrine ont un prix', JSON.stringify(ldPrices) === JSON.stringify(['149.00', '499.00']), JSON.stringify(ldPrices));

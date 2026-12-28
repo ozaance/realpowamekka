@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { getStripe } from '@/lib/stripe';
 import { fromMollieAmount, getPayment } from '@/lib/mollie';
-import { formatPrice } from '@/lib/offers';
+import { formatPrice, resteDu } from '@/lib/offers';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -21,6 +21,8 @@ type Confirmation = {
   /** Grille 2026 : montant TTC ; solde restant dû si la commande est payée en plusieurs échéances. */
   ttc?: boolean;
   balance?: string;
+  /** Quand ce solde est dû. */
+  balanceDue?: string;
 };
 
 /**
@@ -76,6 +78,7 @@ async function loadMollieConfirmation(id: string): Promise<Confirmation | null> 
         payment.metadata?.grille === '2026' && payment.metadata?.solde_ttc
           ? formatPrice(fromMollieAmount(payment.metadata.solde_ttc))
           : undefined,
+      balanceDue: resteDu(payment.metadata?.offer_id),
     };
   } catch (err) {
     console.error('[merci] paiement Mollie illisible', err);
@@ -132,7 +135,7 @@ export default async function MerciPage({
                 {confirmation.balance && (
                   <p className="lede" style={{ marginBottom: 40 }}>
                     Ce paiement est l&apos;acompte de votre commande. Le solde de {confirmation.balance} TTC est à
-                    régler avant la livraison : nous vous envoyons la facture et le lien de paiement par e-mail.
+                    régler {confirmation.balanceDue} : nous vous envoyons la facture et le lien de paiement par e-mail.
                   </p>
                 )}
               </>

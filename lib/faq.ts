@@ -5,6 +5,7 @@
  * donc du texte brut, sans balises.
  */
 
+import { PRIX, creationSiteOpen } from './acquisition';
 import { onlineOrdersOpen } from './offers';
 
 /**
@@ -121,7 +122,9 @@ export function getFaqSections(): FaqSection[] {
         return {
           ...item,
           answer:
-            "Le prix dépend du format : landing page, site vitrine ou projet sur mesure comme une application métier. Chaque projet est chiffré sur devis après un premier échange, qui permet de confirmer le périmètre et le calendrier.",
+            creationSiteOpen()
+              ? `Un site d'une page commence à ${PRIX.unePage.ttc} (${PRIX.unePage.ht}), payable en 3 fois sans frais. Un site vitrine commence à ${PRIX.vitrine.ttc} (${PRIX.vitrine.ht}). Les autres projets sont chiffrés sur devis, après un premier échange gratuit.`
+              : "Le prix dépend du format : landing page, site vitrine ou projet sur mesure comme une application métier. Chaque projet est chiffré sur devis après un premier échange, qui permet de confirmer le périmètre et le calendrier.",
         };
       }
       if (item.question === 'Peut-on commander et payer en ligne ?') {

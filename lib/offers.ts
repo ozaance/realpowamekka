@@ -10,7 +10,9 @@
  * toucher au code.
  */
 
-import { GRID_2026, SERVICES_GRID_2026, SERVICE_SCHEDULE, VAT_RATE_PERCENT, formatEuros, scheduleAmounts, toTTC, type Tranche } from './pricing';
+import { LANDING_3_FOIS } from './echeances';
+import { creationSiteOpen } from './publication';
+import { GRID_2026, HOSTING, SERVICES_GRID_2026, SERVICE_SCHEDULE, VAT_RATE_PERCENT, formatEuros, scheduleAmounts, toTTC, type Tranche } from './pricing';
 
 export type Offer = {
   /** Identifiant interne envoyé par le front à /api/checkout */
@@ -124,7 +126,7 @@ export const services: Service[] = [
   { id: 'optimisation-page-vente', category: 'sites', name: 'Optimisation de page de vente', tagline: 'Une page de vente retravaillée pour transformer plus de visiteurs en clients.', price: 25900, priceId: 'price_1UH3svAmS2hPu7V9SrWS1sjx' },
   { id: 'charte-graphique', category: 'sites', name: 'Charte graphique express', tagline: 'Couleurs, typographies et règles visuelles pour une image cohérente.', price: 26900, priceId: 'price_1UH3swAmS2hPu7V9YYX8fR69' },
   { id: 'migration-site', category: 'sites', name: 'Migration & mise en ligne de site', tagline: 'Votre site déplacé ou publié proprement : hébergement, domaine, redirections.', price: 20900, priceId: 'price_1UH3sbAmS2hPu7V9biDORJWr' },
-  { id: 'maintenance-site', category: 'sites', name: 'Maintenance de site (1 mois)', tagline: 'Mises à jour, corrections et petites évolutions pendant un mois.', price: 22900, priceId: 'price_1UH3ssAmS2hPu7V9ecJPPHW3' },
+  { id: 'maintenance-site', category: 'sites', name: 'Intervention technique ponctuelle', tagline: 'Une correction, une mise à jour ou un dépannage, chiffré selon l’état de votre site.', price: 22900, priceId: 'price_1UH3ssAmS2hPu7V9ecJPPHW3' },
 
   // SEO & visibilité
   { id: 'optimisation-seo', category: 'visibilite', name: 'Optimisation SEO', tagline: 'Les réglages techniques et éditoriaux pour mieux remonter sur Google.', price: 20500, priceId: 'price_1U3zZzAmS2hPu7V9fR09a1ZD' },
@@ -165,6 +167,7 @@ const QUOTE_ONLY_IDS: ReadonlySet<string> = new Set([
   'optimisation-page-vente',
   'charte-graphique',
   'migration-site',
+  'maintenance-site',
   'redaction-seo',
   'strategie-instagram',
   'plan-automatisation',
@@ -224,7 +227,7 @@ function scheduleOf(id: string): Tranche[] | undefined {
 
 /**
  * Montant TTC (centimes) dû à la commande en ligne : la première échéance de la grille.
- * Landing page et prestations à la carte : le total. Site vitrine : 50 % (594 € TTC).
+ * Prestations à la carte : le total. Landing page : un tiers (156 € TTC). Site vitrine : 50 % (594 € TTC).
  */
 export function dueAtOrderTTC(id: string): number | undefined {
   const ht = gridPriceHT(id);
@@ -243,7 +246,13 @@ export type OrderPlan = {
   dueNowTTC: number;
   /** Reste à régler TTC (centimes). */
   remainingTTC: number;
+  /** Quand ce reste est dû. */
+  remainingDue: string;
 };
+
+/** Site d'une page : le reste est dû à la livraison puis 30 jours après ; autres offres : avant la livraison. */
+export const resteDu = (id: string | undefined): string =>
+  id === 'landing-page' ? 'en deux fois, à la livraison puis 30 jours après' : 'avant la livraison';
 
 /** Plan de paiement d'une commande en ligne en plusieurs échéances ; undefined si la grille est inactive ou si le paiement est unique. */
 export function orderPlan(id: string): OrderPlan | undefined {
@@ -253,7 +262,7 @@ export function orderPlan(id: string): OrderPlan | undefined {
   if (ht === undefined || !schedule || schedule.length < 2) return undefined;
   const amounts = scheduleAmounts(ht, schedule);
   const totalTTC = toTTC(ht);
-  return { total: schedule.length, totalTTC, dueNowTTC: amounts[0].ttc, remainingTTC: totalTTC - amounts[0].ttc };
+  return { total: schedule.length, totalTTC, dueNowTTC: amounts[0].ttc, remainingTTC: totalTTC - amounts[0].ttc, remainingDue: resteDu(id) };
 }
 
 /** Métadonnées ajoutées au paiement Mollie quand la grille est active : repère de grille et échéance. */
@@ -273,7 +282,8 @@ export function pricingMetadata(id: string): Record<string, string> {
  * Fiches de la Landing page et du Site vitrine pour la grille 2026 (affichées seulement si `PRICING_2026=1`) :
  * ce qui est inclus, ce qui ne l'est pas, hébergement et abonnement. Rien n'y promet un résultat, un délai
  * chiffré ou un service que POWAMEKKA ne peut pas fournir ; les contenus (textes, logo, images) sont fournis
- * par le Client (CGV, article 8). Les conditions sont celles des CGV publiées (/cgv).
+ * par le Client (CGV, article 8). Abonnements : grille du 27 décembre 2026. Les CGV publiées (version 1.0, article 13)
+ * citent encore l'ancien tarif : publier leur version suivante avant d'activer `PRICING_2026`.
  */
 const SITE_EXCLUDES = [
   "Nom de domaine : enregistré à votre nom, à votre charge",
@@ -282,8 +292,9 @@ const SITE_EXCLUDES = [
   'Nouvelles fonctionnalités hors du périmètre convenu',
   'Aucune garantie de positionnement sur Google ni de résultat commercial',
 ];
-const HOSTING_NOTE =
-  "Après les 12 mois : abonnement d'hébergement à 149 € HT par mois (178,80 € TTC), uniquement sur votre accord écrit, sans reconduction automatique, résiliable avec un préavis d'un mois.";
+const HOSTING_NOTE = `Après les 12 mois, au choix : ${HOSTING.plans
+  .map((p) => `${p.name} à ${formatEuros(p.monthlyHT)} HT par mois (${formatEuros(toTTC(p.monthlyHT))} TTC)`)
+  .join(' ou ')}. Abonnement facultatif, uniquement sur votre accord écrit, sans engagement annuel, résiliable avec un préavis d'un mois.`;
 const GRID_FICHES: Record<string, { tagline: string; features: string[]; excludes: string[]; note: string; delivery: string }> = {
   'landing-page': {
     tagline: 'Une page unique qui présente votre activité et invite vos visiteurs à vous contacter.',
@@ -319,16 +330,30 @@ const GRID_FICHES: Record<string, { tagline: string; features: string[]; exclude
 
 const fiche = (id: string) => (pricing2026Enabled() ? GRID_FICHES[id] : undefined);
 
+/**
+ * Prix de départ TTC de la Landing page et du Site vitrine, affichés sur /offres avec l'ouverture aux particuliers
+ * (lib/publication.ts), sans activer le reste de la grille. Commande en ligne ouverte ou grille active : sans effet.
+ */
+function prixDepart(id: string): string | undefined {
+  if (!creationSiteOpen() || onlineOrdersOpen() || pricing2026Enabled()) return undefined;
+  const offer = GRID_2026.find((o) => o.id === id && (id === 'landing-page' || id === 'site-vitrine'));
+  return offer && `${formatEuros(toTTC(offer.priceHT))} TTC`;
+}
+
 /** Libellés d'échéancier (grille active) : à la commande en ligne, ou sur devis. */
 function scheduleDisplay(id: string): { scheduleLabel?: string; dueNowLabel?: string; balanceLabel?: string } {
-  if (!pricing2026Enabled()) return {};
+  if (!pricing2026Enabled()) {
+    return id === 'landing-page' && prixDepart(id) ? { scheduleLabel: `Paiement en 3 fois sans frais : ${LANDING_3_FOIS}.` } : {};
+  }
   const schedule = scheduleOf(id);
   const ht = gridPriceHT(id);
   if (!schedule || ht === undefined) return {};
   if (isQuoteOnly(id) || !onlineOrdersOpen()) {
     return {
       scheduleLabel:
-        schedule.length === 3
+        id === 'landing-page'
+          ? `Paiement en 3 fois sans frais : ${LANDING_3_FOIS}.`
+          : schedule.length === 3
           ? `Paiement en 3 échéances : ${schedule[0].percent} % à l'acceptation du devis, ${schedule[1].percent} % après validation de la conception, ${schedule[2].percent} % avant la livraison finale.`
           : schedule.length === 2
             ? `Paiement en 2 échéances : ${schedule[0].percent} % à l'acceptation du devis, ${schedule[1].percent} % avant la livraison.`
@@ -337,6 +362,13 @@ function scheduleDisplay(id: string): { scheduleLabel?: string; dueNowLabel?: st
   }
   const plan = orderPlan(id);
   const ttc = (c: number) => `${formatEuros(c)} TTC`;
+  if (plan && id === 'landing-page') {
+    return {
+      scheduleLabel: `Paiement en 3 fois sans frais : ${LANDING_3_FOIS}.`,
+      dueNowLabel: ttc(plan.dueNowTTC),
+      balanceLabel: `Solde de ${ttc(plan.remainingTTC)} ${plan.remainingDue}.`,
+    };
+  }
   if (plan) {
     return {
       scheduleLabel: `Acompte de ${ttc(plan.dueNowTTC)} à la commande, puis ${ttc(plan.remainingTTC)} avant la livraison.`,
@@ -366,6 +398,8 @@ function priceDisplay(id: string): { priceHTLabel: string; priceTTCLabel: string
  */
 function priceLabelOf(id: string, catalogCents: number): string {
   if (isQuoteOnly(id)) return QUOTE_LABEL;
+  const depart = prixDepart(id);
+  if (depart) return `Dès ${depart}`;
   const grid = priceDisplay(id)?.priceHTLabel;
   if (grid) return grid;
   return onlineOrdersOpen() ? formatPrice(catalogCents) : QUOTE_LABEL;

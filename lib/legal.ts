@@ -23,6 +23,9 @@ export const LEGAL_UPDATED = '26 novembre 2026';
 /** Mise à jour des mentions légales et de la politique de confidentialité (mesure d'audience Vercel). Les CGV gardent LEGAL_UPDATED. */
 export const PRIVACY_UPDATED = '27 novembre 2026';
 
+/** Mise à jour de la seule politique de confidentialité (prospection commerciale entre professionnels). */
+export const CONFIDENTIALITE_UPDATED = '10 décembre 2026';
+
 export const mentionsLegales: LegalDocument = {
   slug: 'mentions-legales',
   kicker: 'Informations légales',
@@ -90,8 +93,8 @@ export const politiqueConfidentialite: LegalDocument = {
   slug: 'confidentialite',
   kicker: 'Informations légales',
   title: 'Politique de confidentialité',
-  lede: 'Les données que nous recevons, pourquoi, combien de temps, et vos droits.',
-  updated: PRIVACY_UPDATED,
+  lede: 'Les données que nous traitons, pourquoi, combien de temps, et vos droits.',
+  updated: CONFIDENTIALITE_UPDATED,
   description:
     "Politique de confidentialité de powamekka.com : données collectées, finalités, durées de conservation, prestataires et droits des personnes.",
   sections: [
@@ -114,7 +117,22 @@ export const politiqueConfidentialite: LegalDocument = {
             "Échange sur WhatsApp : ce que vous choisissez d'écrire, pour échanger avec vous. Conservation : 3 ans après le dernier échange.",
           ],
         },
-        "Aucune donnée n'est vendue ni utilisée à des fins publicitaires.",
+        "Les données ne sont ni vendues ni utilisées pour du ciblage publicitaire par des tiers. La prospection commerciale auprès des professionnels menée par POWAMEKKA est décrite ci-dessous.",
+      ],
+    },
+    {
+      title: 'Prospection commerciale auprès des professionnels',
+      blocks: [
+        "POWAMEKKA collecte des coordonnées professionnelles publiquement accessibles pour présenter ses prestations et proposer une analyse digitale gratuite à des professionnels.",
+        {
+          list: [
+            "Sources : sites d'entreprises, annuaires professionnels et registres publics.",
+            "Catégories de données : identité et fonction de l'interlocuteur, entreprise et activité, coordonnées professionnelles (adresse e-mail, téléphone, adresse, site web), source de la collecte et historique des échanges.",
+            "Base légale : l'intérêt légitime de POWAMEKKA à développer son activité auprès de professionnels (article 6.1.f du RGPD). Les sollicitations sont en rapport avec l'activité professionnelle du destinataire.",
+            "Conservation : 3 ans au maximum après la collecte ou le dernier contact émanant du prospect.",
+          ],
+        },
+        "Vous pouvez vous opposer à tout moment, gratuitement et avec effet immédiat, en répondant à l'e-mail reçu ou en écrivant à contact@powamekka.com. Les informations minimales nécessaires pour respecter votre opposition sont alors conservées pendant au moins 3 ans, à cette seule fin.",
       ],
     },
     {
@@ -125,7 +143,7 @@ export const politiqueConfidentialite: LegalDocument = {
           list: [
             "Vercel Inc. : hébergement du site et mesure d'audience (Vercel Web Analytics) ;",
             'Resend : envoi des e-mails du site (demandes de contact, notifications de commande) ;',
-            'Namecheap (Private Email) : boîte de réception contact@powamekka.com ;',
+            'Namecheap (Private Email) : boîte contact@powamekka.com, gestion des échanges commerciaux et envoi des e-mails de prospection ;',
             'Mollie B.V. : paiement en ligne ;',
             'WhatsApp (Meta) : seulement si vous choisissez ce canal.',
           ],

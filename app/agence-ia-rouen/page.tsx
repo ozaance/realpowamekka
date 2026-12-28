@@ -1,3 +1,4 @@
+import { creationSiteOpen } from '@/lib/publication';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -146,7 +147,9 @@ const faq = [
   {
     question: 'Travaillez-vous avec les particuliers ?',
     answer:
-      "Non. Powamekka travaille exclusivement avec des professionnels : entreprises, artisans et indépendants. Le BTP et les entreprises de services sont nos priorités, sans exclure les autres secteurs.",
+      creationSiteOpen()
+        ? "Pour l'IA, l'automatisation, les audits et la formation, nous travaillons exclusivement avec des professionnels. Pour la création, la refonte ou le développement d'un site internet, une boutique en ligne ou un système de réservation, nous accompagnons aussi les particuliers."
+        : "Non. Powamekka travaille exclusivement avec des professionnels : entreprises, artisans et indépendants. Le BTP et les entreprises de services sont nos priorités, sans exclure les autres secteurs.",
   },
   {
     question: "Faut-il des compétences techniques pour intégrer l'IA dans son entreprise ?",
@@ -343,7 +346,8 @@ export default function AgenceIARouenPage() {
             <div>
               <h2 style={h2Style}>Les PME du BTP et des services en priorité.</h2>
               <p style={{ ...body, marginBottom: 18 }}>
-                Nous travaillons exclusivement avec des professionnels. Le BTP et les entreprises de services sont
+                {creationSiteOpen() ? "Nos services d'IA et d'automatisation s'adressent exclusivement aux professionnels." : 'Nous travaillons exclusivement avec des professionnels.'}{' '}
+                Le BTP et les entreprises de services sont
                 nos priorités, parce que le temps administratif y pèse lourd : devis à chiffrer, relances, comptes
                 rendus, échanges avec les clients et les fournisseurs. Les autres secteurs ne sont pas exclus.
               </p>
